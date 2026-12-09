@@ -1,0 +1,2857 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn thi Kinh tế chính trị Mác - Lênin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F6F7FB;
+  --card:#FFFFFF;
+  --card-2:#F8FAFC;
+  --text:#1B2032;
+  --muted:#5E6680;
+  --faint:#8C95AD;
+  --border:#E4E7F1;
+  --primary:#3B5BDB;
+  --primary-d:#324EC2;
+  --primary-soft:#EDF2FF;
+  --primary-text:#3B5BDB;
+  --accent:#F59F00;
+  --accent-soft:#FFF8E6;
+  --ok:#2F9E44;
+  --ok-soft:#EBFBEE;
+  --ok-text:#237A34;
+  --bad:#E03131;
+  --bad-soft:#FFF5F5;
+  --bad-text:#C92A2A;
+  --warn:#F59F00;
+  --warn-soft:#FFF9DB;
+  --warn-text:#9C5700;
+  --orange:#E8590C;
+  --orange-soft:#FFF4E6;
+  --note:#4E5D78;
+  --note-soft:#EEF2F8;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.05);
+  --shadow-lg:0 10px 28px rgba(15,23,42,.10),0 2px 6px rgba(15,23,42,.04);
+  --backdrop:rgba(15,23,42,.48);
+}
+[data-theme="dark"]{
+  --bg:#0F1220;
+  --card:#181C2F;
+  --card-2:#1E233A;
+  --text:#E8EAF6;
+  --muted:#9BA3C2;
+  --faint:#6D7596;
+  --border:#262C47;
+  --primary:#4263EB;
+  --primary-d:#5C7CFA;
+  --primary-soft:rgba(92,124,250,.18);
+  --primary-text:#91A7FF;
+  --accent:#FCC419;
+  --accent-soft:rgba(252,196,25,.14);
+  --ok:#2B8A3E;
+  --ok-soft:rgba(64,192,87,.16);
+  --ok-text:#69DB7C;
+  --bad:#C92A2A;
+  --bad-soft:rgba(255,107,107,.16);
+  --bad-text:#FF8787;
+  --warn:#FCC419;
+  --warn-soft:rgba(252,196,25,.16);
+  --warn-text:#FFD43B;
+  --orange:#FF922B;
+  --orange-soft:rgba(255,146,43,.16);
+  --note:#9BA8C4;
+  --note-soft:#212742;
+  --shadow:0 2px 6px rgba(0,0,0,.32),0 8px 20px rgba(0,0,0,.22);
+  --shadow-lg:0 14px 34px rgba(0,0,0,.48);
+  --backdrop:rgba(6,8,16,.68);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px/1.6 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--faint)}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px}
+h1,h2,h3{line-height:1.3;margin:0 0 8px}
+h2{font-size:1.18rem;font-weight:700;letter-spacing:-.01em}
+.muted{color:var(--muted)}
+.wrap{max-width:1160px;margin:0 auto;padding:20px 16px 40px}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 1px 4px rgba(15,23,42,.04)}
+.topbar-in{max-width:1160px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;flex:1;min-width:150px;background:none;border:0;text-align:left;padding:4px 0;color:var(--text)}
+.switch-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--card-2);color:var(--text);border-radius:10px;padding:6px 12px;min-height:40px;font-size:.84rem;font-weight:600;white-space:nowrap}
+.switch-btn:hover{border-color:var(--primary)}
+.switch-track{position:relative;width:34px;height:20px;border-radius:99px;background:var(--faint);transition:background-color .15s;flex:none}
+.switch-track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch-btn[aria-pressed="true"]{border-color:var(--primary);background:var(--primary-soft);color:var(--primary-text)}
+.switch-btn[aria-pressed="true"] .switch-track{background:var(--primary)}
+.switch-btn[aria-pressed="true"] .switch-track::after{transform:translateX(14px)}
+.brand-logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#5C7CFA);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem;flex:none;box-shadow:0 2px 8px rgba(59,91,219,.28)}
+.brand-txt{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.74rem;line-height:1.2}
+
+/* Buttons & Cards */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border:1px solid var(--border);background:var(--card);color:var(--text);
+  border-radius:10px;padding:10px 16px;min-height:42px;font-weight:600;font-size:.92rem;
+  transition:transform .12s ease,background-color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.btn:hover:not([disabled]){border-color:var(--primary);background:var(--card-2)}
+.btn:active:not([disabled]){transform:scale(.98)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 2px 8px rgba(59,91,219,.24)}
+.btn.primary:hover:not([disabled]){background:var(--primary-d);border-color:var(--primary-d)}
+.btn.danger{color:var(--bad-text);border-color:rgba(224,49,49,.4);background:var(--card)}
+.btn.danger:hover:not([disabled]){background:var(--bad-soft);border-color:var(--bad)}
+.btn.danger-solid{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:.84rem;border-radius:8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.icon-btn{width:40px;height:40px;min-height:40px;padding:0;border-radius:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+
+/* Hero & Quick Stats */
+.hero{
+  background:linear-gradient(135deg,var(--primary) 0%,#4C6EF5 60%,#5C7CFA 100%);
+  color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:20px;box-shadow:var(--shadow-lg);
+  display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;
+}
+.hero h1{font-size:1.35rem;font-weight:800;margin:0 0 4px;letter-spacing:-.015em}
+.hero p{margin:0;opacity:.92;font-size:.9rem}
+.hero-stats{display:flex;gap:10px;flex-wrap:wrap}
+.hstat{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:8px 14px;min-width:96px}
+.hstat b{display:block;font-size:1.18rem;font-weight:800;line-height:1.2}
+.hstat span{font-size:.75rem;opacity:.9}
+
+.banner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--warn-soft);border:1px solid rgba(245,159,0,.45);border-radius:14px;padding:14px 16px;margin-bottom:20px;box-shadow:var(--shadow)}
+.banner .grow{flex:1;min-width:200px}
+
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}
+.sec-head h2{margin:0}
+
+/* Home grids */
+.grid-exams{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.exam-card{display:flex;flex-direction:column;gap:8px;padding:16px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.exam-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:rgba(59,91,219,.35)}
+.exam-card.random-card{
+  background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));
+  border-color:rgba(59,91,219,.35);
+}
+.exam-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.exam-num{font-size:1.45rem;font-weight:800;line-height:1.1;color:var(--text)}
+.exam-card .meta{font-size:.82rem;color:var(--muted)}
+.score-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:.76rem;font-weight:700}
+.score-chip.ok{background:var(--ok-soft);color:var(--ok-text)}
+.score-chip.mid{background:var(--warn-soft);color:var(--warn-text)}
+.score-chip.low{background:var(--bad-soft);color:var(--bad-text)}
+
+.grid-ch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ch-card{display:flex;flex-direction:column;gap:10px;padding:16px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.ch-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.ch-badge{display:inline-block;padding:2px 8px;border-radius:6px;background:var(--primary-soft);color:var(--primary-text);font-size:.75rem;font-weight:700}
+.ch-title{
+  font-weight:700;font-size:.95rem;line-height:1.4;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em;
+}
+.ch-meta{font-size:.8rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:space-between}
+.ch-prog{height:8px;border-radius:99px;background:var(--note-soft);overflow:hidden}
+.ch-prog>div{height:100%;border-radius:99px;transition:width .25s ease}
+.ch-prog>div.c-ok{background:var(--ok)}
+.ch-prog>div.c-mid{background:var(--warn)}
+.ch-prog>div.c-low{background:var(--bad)}
+.ch-prog>div.c-none{background:var(--faint)}
+.ch-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+
+.wrong-banner{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px 20px;background:linear-gradient(135deg,var(--card),var(--accent-soft));border-color:rgba(245,159,0,.3)}
+.badge-cnt{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:99px;background:var(--accent);color:#1B2032;font-weight:800;font-size:.82rem}
+
+/* Question Card */
+.q-anim{animation:fadeSlide .2s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.qnum{font-weight:800;font-size:.92rem;color:var(--primary-text);background:var(--primary-soft);padding:4px 10px;border-radius:8px}
+.qchip{font-size:.78rem;font-weight:600;background:var(--note-soft);color:var(--note);padding:4px 10px;border-radius:99px}
+.qid{margin-left:auto;background:none;border:0;padding:4px 8px;font-size:.75rem;font-weight:600;color:var(--faint);border-radius:6px;transition:background .15s,color .15s}
+.qid:hover{background:var(--note-soft);color:var(--text)}
+.qtext{white-space:pre-wrap;word-break:break-word;font-size:18.5px;font-weight:600;line-height:1.6;margin:4px 0 16px;color:var(--text)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;
+  background:var(--card);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;min-height:52px;
+  transition:transform .1s ease,border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.opt:hover:not([disabled]){border-color:var(--primary);background:var(--card-2)}
+.opt:active:not([disabled]){transform:scale(.99)}
+.opt .l{
+  flex:none;width:30px;height:30px;border-radius:50%;background:var(--note-soft);color:var(--text);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.86rem;margin-top:1px;
+  transition:background-color .15s ease,color .15s ease;
+}
+.opt .t{flex:1;white-space:pre-wrap;word-break:break-word;min-width:0;line-height:1.55;padding-top:2px}
+.opt .tag{flex:none;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:99px;align-self:center;display:inline-flex;align-items:center;gap:4px}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft);box-shadow:0 0 0 1px var(--primary)}
+.opt.sel .l{background:var(--primary);color:#fff}
+.opt.correct{border-color:var(--ok);background:var(--ok-soft)}
+.opt.correct .l{background:var(--ok);color:#fff}
+.opt.correct .tag{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong .l{background:var(--bad);color:#fff}
+.opt.wrong .tag{background:var(--bad);color:#fff}
+.opt[disabled]{cursor:default}
+
+.expl{margin-top:16px;border-left:4px solid var(--accent);background:var(--note-soft);border-radius:0 12px 12px 0;padding:12px 14px}
+.expl>b{display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:4px}
+.expl .body{white-space:pre-wrap;word-break:break-word;font-size:.94rem;line-height:1.6}
+.expl .body em,.gnote em,.rep-quote em{font-style:italic;color:var(--muted)}
+.expl .body strong,.gnote strong,.rep-quote strong{font-weight:700}
+.rich-code{display:inline-block;padding:0 5px;margin:0 1px;border-radius:5px;background:var(--card-2);border:1px solid var(--border);font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.88em;font-weight:600;color:var(--text)}
+.gnote{margin-top:10px;display:flex;gap:8px;align-items:flex-start;font-size:.84rem;color:var(--note);background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.9rem;margin-bottom:8px;padding:3px 10px;border-radius:99px}
+.verdict.ok{color:var(--ok-text);background:var(--ok-soft)}
+.verdict.bad{color:var(--bad-text);background:var(--bad-soft)}
+.verdict.skip{color:var(--warn-text);background:var(--warn-soft)}
+
+/* Exam Sticky Bar & Layout */
+.exam-sticky{position:sticky;top:var(--top-h,68px);z-index:25;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+.exam-sticky-in{padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.exam-sticky .title{font-weight:700;font-size:.96rem;flex:1;min-width:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress-thin{height:4px;background:var(--note-soft);width:100%}
+.progress-thin>div{height:100%;background:var(--primary);transition:width .25s ease}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:1rem;background:var(--note-soft);color:var(--text);padding:6px 12px;border-radius:99px;display:inline-flex;align-items:center;gap:6px}
+.timer.amber{background:var(--orange-soft);color:var(--orange)}
+.timer.red{background:var(--bad-soft);color:var(--bad-text)}
+.live-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.86rem;font-weight:700}
+.live-ok{color:var(--ok-text)}.live-bad{color:var(--bad-text)}
+
+.exam-grid{display:grid;grid-template-columns:1fr 300px;gap:16px;align-items:start}
+.nav-panel{position:sticky;top:calc(var(--top-h,68px) + 74px)}
+.nav-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}
+.nbtn{position:relative;height:38px;border-radius:9px;border:1.5px solid var(--border);background:var(--card-2);color:var(--muted);font-weight:700;font-size:.84rem;padding:0;transition:all .12s ease}
+.nbtn:hover{border-color:var(--primary)}
+.nbtn.done{background:var(--primary);border-color:var(--primary);color:#fff}
+.nbtn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.nbtn.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.nbtn.flag{background:var(--warn-soft);border-color:var(--warn);color:var(--warn-text)}
+.nbtn.done.flag{background:var(--primary);border-color:var(--warn);color:#fff}
+.nbtn.ok.flag{background:var(--ok);border-color:var(--warn);color:#fff}
+.nbtn.bad.flag{background:var(--bad);border-color:var(--warn);color:#fff}
+.nbtn.done.flag::after,.nbtn.ok.flag::after,.nbtn.bad.flag::after,.nbtn.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 1.5px var(--card)}
+.nbtn.cur{outline:2.5px solid var(--text);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:.76rem;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;border:1.5px solid var(--border);background:var(--card-2);vertical-align:-1.5px;margin-right:4px}
+.legend i.d{background:var(--primary);border-color:var(--primary)}
+.legend i.f{background:var(--warn);border-color:var(--warn)}
+.legend i.ok{background:var(--ok);border-color:var(--ok)}
+.legend i.bad{background:var(--bad);border-color:var(--bad)}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.actions .sp{flex:1}
+
+/* Mobile bottom bar & sheet */
+.mob-fab{display:none}
+.mob-bar{display:none}
+.sheet-backdrop{position:fixed;inset:0;background:var(--backdrop);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .15s ease}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:78vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px 24px;box-shadow:var(--shadow-lg);animation:slideUp .2s ease}
+.sheet-handle{width:40px;height:4px;border-radius:99px;background:var(--border);margin:0 auto 12px}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Modal confirm */
+.modal-backdrop{position:fixed;inset:0;background:var(--backdrop);backdrop-filter:blur(2px);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .15s ease}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;max-width:420px;width:100%;box-shadow:var(--shadow-lg)}
+.modal h3{margin:0 0 8px;font-size:1.1rem}
+.modal p{margin:0 0 16px;color:var(--muted);white-space:pre-wrap;font-size:.94rem}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+
+/* Result & SVG Ring & Charts */
+.res-hero{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.ring-wrap{position:relative;width:128px;height:128px;flex:none;display:grid;place-items:center}
+.ring-wrap svg{width:128px;height:128px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--note-soft);stroke-width:10}
+.ring-fg{fill:none;stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .6s ease}
+.ring-center{position:absolute;text-align:center}
+.ring-center b{display:block;font-size:2rem;font-weight:800;line-height:1}
+.ring-center span{font-size:.74rem;color:var(--muted)}
+.grade-pill{display:inline-flex;align-items:center;padding:4px 12px;border-radius:99px;font-size:.82rem;font-weight:700;margin-bottom:8px}
+.grade-pill.ok{background:var(--ok-soft);color:var(--ok-text)}
+.grade-pill.mid{background:var(--primary-soft);color:var(--primary-text)}
+.grade-pill.warn{background:var(--warn-soft);color:var(--warn-text)}
+.grade-pill.bad{background:var(--bad-soft);color:var(--bad-text)}
+.res-stats{display:flex;flex-wrap:wrap;gap:14px 24px}
+.stat{display:flex;flex-direction:column}
+.stat span{font-size:.8rem;color:var(--muted)}
+.stat b{font-size:1.18rem}
+
+.chart-row{display:grid;grid-template-columns:82px 1fr 94px;gap:10px;align-items:center;margin:10px 0}
+.chart-row .lab{font-size:.88rem;font-weight:600}
+.chart-row.low .lab{color:var(--bad-text);font-weight:700}
+.chart-row .bar{height:14px;border-radius:99px;background:var(--note-soft);overflow:hidden}
+.chart-row .fill{height:100%;border-radius:99px;transition:width .4s ease}
+.fill.g{background:var(--ok)}.fill.y{background:var(--warn)}.fill.r{background:var(--bad)}
+.weak-item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--bad-soft);border:1px solid rgba(224,49,49,.25);margin-top:8px}
+
+/* Segmented controls & chips */
+.seg-group{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--note-soft);padding:4px;border-radius:12px;max-width:100%}
+.seg-btn{border:0;background:transparent;color:var(--muted);border-radius:9px;padding:7px 14px;min-height:38px;font-size:.88rem;font-weight:600;transition:all .15s ease}
+.seg-btn:hover{color:var(--text)}
+.seg-btn.on{background:var(--card);color:var(--primary-text);box-shadow:0 1px 3px rgba(15,23,42,.1)}
+.setup-row{margin:14px 0}
+.setup-lab{font-weight:700;font-size:.88rem;margin-bottom:6px;display:block;color:var(--text)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tab{border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:99px;padding:6px 14px;min-height:36px;font-size:.86rem;font-weight:600;transition:all .15s ease}
+.tab:hover{border-color:var(--primary);color:var(--text)}
+.tab.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+.advice{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--warn-soft);border:1px solid rgba(245,159,0,.35);font-size:.92rem}
+.advice.good{background:var(--ok-soft);border-color:rgba(47,158,68,.35)}
+.list{display:flex;flex-direction:column;gap:10px}
+.rev-item{border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.rev-head{width:100%;display:flex;align-items:flex-start;gap:10px;text-align:left;background:none;border:0;padding:14px 16px}
+.rev-head:hover{background:var(--card-2)}
+.rev-title{flex:1;min-width:0;font-weight:600;font-size:.94rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rev-body{padding:0 16px 16px;border-top:1px solid var(--border)}
+.rev-body .card{border:0;box-shadow:none;padding:12px 0 0;background:transparent}
+.hist{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hist .grow{flex:1;min-width:180px}
+
+.empty-state{text-align:center;padding:34px 18px}
+.empty-state svg{width:56px;height:56px;color:var(--faint);margin-bottom:10px}
+.empty-state p{margin:0;color:var(--muted)}
+
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(16px);background:#1B2032;color:#fff;padding:9px 18px;border-radius:99px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:.22s;z-index:99;box-shadow:var(--shadow-lg)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (max-width:960px){
+  .grid-ch{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .exam-grid{grid-template-columns:1fr}
+  .nav-panel{display:none}
+  .desk-actions{display:none}
+  .mob-fab{display:inline-flex;position:fixed;right:14px;bottom:76px;z-index:35;border-radius:99px;box-shadow:var(--shadow-lg);padding:10px 14px;min-height:44px}
+  .mob-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--border);padding:8px 12px;gap:8px;box-shadow:0 -4px 14px rgba(15,23,42,.08)}
+  .mob-bar .btn{flex:1;min-height:46px;padding:8px 10px;font-size:.88rem}
+  body.in-session .wrap{padding-bottom:128px}
+  body.in-session #toast{bottom:78px}
+  .qtext{font-size:17.5px}
+}
+@media (max-width:600px){
+  .grid-ch{grid-template-columns:1fr}
+  .grid-exams{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .exam-sticky{top:var(--top-h,74px)}
+  .chart-row{grid-template-columns:68px 1fr 82px}
+  .btn{min-height:44px}
+}
+/* Warning chip, Report modal & Reports Manager */
+.opt-empty{font-style:italic;color:var(--faint)}
+.ungradable-banner{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--warn-soft);border:1px solid rgba(245,159,0,.4);color:var(--warn-text);font-size:.88rem;font-weight:600}
+.qwarn-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(245,159,0,.45);background:var(--warn-soft);color:var(--warn-text);border-radius:99px;padding:3px 9px;font-size:.74rem;font-weight:700}
+.qwarn-chip:hover{filter:brightness(.97)}
+.qwarn-box{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--card-2);border:1px solid var(--border);font-size:.84rem;color:var(--note);white-space:pre-wrap;word-break:break-word}
+.qwarn-box ul{margin:6px 0 0;padding-left:18px}
+.qwarn-box li{margin:2px 0}
+.qrep-btn{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:var(--card-2);color:var(--muted);border-radius:8px;padding:4px 9px;font-size:.76rem;font-weight:600;min-height:30px}
+.qrep-btn:hover{border-color:var(--primary);color:var(--primary-text)}
+.qrep-btn.reported{border-color:rgba(245,159,0,.5);background:var(--warn-soft);color:var(--warn-text)}
+.rep-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--accent);color:#1B2032;font-size:.72rem;font-weight:800}
+.modal.modal-lg{max-width:560px;max-height:88vh;overflow:auto}
+.rep-head-info{background:var(--card-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.86rem}
+.rep-head-info .qpreview{color:var(--text);font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep-notice{background:var(--warn-soft);border:1px solid rgba(245,159,0,.45);color:var(--warn-text);border-radius:10px;padding:8px 12px;font-size:.84rem;margin-bottom:12px}
+.rep-types{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px}
+.rep-chk{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:var(--card-2);cursor:pointer;font-size:.88rem;line-height:1.4}
+.rep-chk input{margin-top:3px;width:16px;height:16px;flex:none;accent-color:var(--primary)}
+.rep-field{margin-bottom:12px}
+.rep-field label{display:block;font-size:.84rem;font-weight:700;margin-bottom:4px;color:var(--text)}
+.rep-input{width:100%;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:9px 12px;font:inherit;font-size:.9rem;min-height:42px}
+.rep-input:focus{outline:2px solid var(--primary);outline-offset:1px}
+textarea.rep-input{min-height:76px;resize:vertical}
+.rep-err{color:var(--bad-text);background:var(--bad-soft);border:1px solid rgba(224,49,49,.35);border-radius:8px;padding:8px 10px;font-size:.84rem;font-weight:600;margin-bottom:10px}
+.rep-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rep-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:12px}
+.rep-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rep-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:.75rem;font-weight:600;background:var(--note-soft);color:var(--note)}
+.rep-detail{margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:.88rem;white-space:pre-wrap;word-break:break-word}
+.rep-quote{margin:8px 0 0;padding:10px 12px;border-left:3px solid var(--border);background:var(--card-2);border-radius:0 10px 10px 0;font-size:.86rem;white-space:pre-wrap;word-break:break-word}
+.danger-zone{margin-top:24px;padding:16px;border-radius:14px;border:1px dashed rgba(224,49,49,.45);background:var(--bad-soft);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.stat-box{background:var(--card-2);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.stat-box b{display:block;font-size:1.25rem;color:var(--text)}
+.stat-box span{font-size:.78rem;color:var(--muted)}
+/* Resume & In-Progress sessions */
+.prog-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:.75rem;font-weight:700;background:var(--warn-soft);color:var(--warn-text);border:1px solid rgba(245,159,0,.38);width:fit-content}
+.prog-section{margin-bottom:20px}
+.prog-list{display:flex;flex-direction:column;gap:10px}
+.prog-item{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;background:var(--card);border:1px solid rgba(245,159,0,.45);border-left:4px solid var(--warn);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.prog-item .grow{flex:1;min-width:200px}
+.prog-item .prog-title{font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prog-item .prog-sub{font-size:.83rem;color:var(--muted);margin-top:3px}
+.prog-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.resume-card{background:var(--warn-soft);border:1px solid rgba(245,159,0,.48);border-radius:14px;padding:14px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.resume-card h3{margin:0 0 6px;font-size:1rem;color:var(--text)}
+.resume-card .resume-meta{font-size:.86rem;color:var(--muted);margin-bottom:10px;line-height:1.5}
+.modal-actions.modal-stack{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:520px){
+  .modal-actions.modal-stack{flex-direction:column-reverse;align-items:stretch}
+  .modal-actions.modal-stack .btn{width:100%;min-height:44px}
+  .prog-actions{width:100%}
+  .prog-actions .btn{flex:1;min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+
+<script src="data/questions.js"></script>
+
+<script id="logic">
+/* ===================== CẤU HÌNH (sửa tại đây) ===================== */
+// Tên 6 chương theo giáo trình — khai báo một chỗ duy nhất.
+const CHAPTER_NAMES = {
+  1: "Đối tượng, phương pháp nghiên cứu và chức năng của Kinh tế chính trị Mác - Lênin",
+  2: "Hàng hóa, thị trường và vai trò của các chủ thể tham gia thị trường",
+  3: "Giá trị thặng dư trong nền kinh tế thị trường",
+  4: "Cạnh tranh và độc quyền trong nền kinh tế thị trường",
+  5: "Kinh tế thị trường định hướng xã hội chủ nghĩa và các quan hệ lợi ích kinh tế ở Việt Nam",
+  6: "Công nghiệp hóa, hiện đại hóa và hội nhập kinh tế quốc tế của Việt Nam"
+};
+const NUM_CHAPTERS = 6;
+const EXAM_COUNT = 10;       // số đề cố định
+const EXAM_SIZE = 50;        // số câu mỗi đề
+const DURATION_MIN = 60;     // thời gian làm bài (phút)
+const FIXED_SEED = 20261207; // seed cố định cho 10 đề cố định (đổi seed = đổi toàn bộ đề)
+const LOW_PERCENT = 50;      // dưới ngưỡng này thì cảnh báo chương yếu
+const LOAI_CAU_KHONG_CHAM_KHOI_DE = true; // true: loại câu thiếu đáp án đúng khỏi đề/ôn; false: vẫn đưa vào nhưng không tính điểm
+
+/* ===================== LOGIC THUẦN (không dùng DOM) ===================== */
+function isUngradable(q){
+  if(!q || !Array.isArray(q.dapAn) || q.dapAn.length < 2) return true;
+  if(Array.isArray(q.canhBao) && (q.canhBao.includes("THIEU_DAP_AN_DUNG") || q.canhBao.includes("QUA_ITPHUONGAN"))) return true;
+  return !Number.isInteger(q.dapAnDung) || q.dapAnDung < 0 || q.dapAnDung >= q.dapAn.length;
+}
+function getActiveQuestions(questions){
+  return LOAI_CAU_KHONG_CHAM_KHOI_DE ? questions.filter(q => !isUngradable(q)) : questions.slice();
+}
+function mulberry32(a){
+  return function(){
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rnd){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(rnd() * (i + 1));
+    const t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+// Chương (0-5) nào được 9 câu trong đề thứ e (0-based): xoay vòng 2 chương mỗi đề.
+function quotaFor(e){
+  const q = new Array(NUM_CHAPTERS).fill(8);
+  q[(2 * e) % NUM_CHAPTERS] = 9;
+  q[(2 * e + 1) % NUM_CHAPTERS] = 9;
+  return q;
+}
+function poolsByChapter(questions){
+  const pools = [];
+  for(let c = 1; c <= NUM_CHAPTERS; c++){
+    pools.push(questions.filter(q => q.chuong === c).map(q => q.id).sort((x, y) => x - y));
+  }
+  return pools;
+}
+// 10 đề cố định, không trùng câu nhau: mỗi chương xáo 1 lần theo seed rồi chia lần lượt.
+function buildFixedExams(questions){
+  const pools = poolsByChapter(questions);
+  const need = new Array(NUM_CHAPTERS).fill(0);
+  for(let e = 0; e < EXAM_COUNT; e++) quotaFor(e).forEach((n, i) => need[i] += n);
+  for(let i = 0; i < NUM_CHAPTERS; i++){
+    if(pools[i].length < need[i]) throw new Error("Chương " + (i + 1) + " chỉ có " + pools[i].length + " câu, cần " + need[i] + " để chia " + EXAM_COUNT + " đề không trùng.");
+  }
+  const shuffled = pools.map((p, i) => shuffle(p, mulberry32((FIXED_SEED + (i + 1) * 1000003) >>> 0)));
+  const pos = new Array(NUM_CHAPTERS).fill(0);
+  const exams = [];
+  for(let e = 0; e < EXAM_COUNT; e++){
+    const quota = quotaFor(e), ids = [];
+    for(let c = 0; c < NUM_CHAPTERS; c++){
+      ids.push(...shuffled[c].slice(pos[c], pos[c] + quota[c]));
+      pos[c] += quota[c];
+    }
+    exams.push(ids);
+  }
+  return exams;
+}
+// Đề ngẫu nhiên: cùng cách chia chương (2 chương ngẫu nhiên được 9 câu), rút từ toàn bộ ngân hàng.
+function buildRandomExam(questions, rnd){
+  rnd = rnd || Math.random;
+  const pools = poolsByChapter(questions);
+  const nine = shuffle([0, 1, 2, 3, 4, 5], rnd).slice(0, 2);
+  const ids = [];
+  for(let c = 0; c < NUM_CHAPTERS; c++){
+    const n = nine.indexOf(c) >= 0 ? 9 : 8;
+    ids.push(...shuffle(pools[c], rnd).slice(0, n));
+  }
+  return ids;
+}
+function fmtScore(correct, total){
+  return Number((correct / total * 10).toFixed(2));
+}
+function fmtTime(sec){
+  sec = Math.max(0, Math.round(sec));
+  const m = Math.floor(sec / 60), s = sec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+/* ===================== TỰ KIỂM TRA (mở index.html?selftest) ===================== */
+function runSelfTest(){
+  const out = [];
+  let ok = true;
+  const check = (name, cond, extra) => { if(!cond) ok = false; out.push((cond ? "PASS " : "FAIL ") + name + (extra ? " — " + extra : "")); };
+  const ids = QUESTIONS.map(q => q.id);
+  check("id duy nhất", new Set(ids).size === ids.length, ids.length + " câu");
+  const active = getActiveQuestions(QUESTIONS);
+  const chOf = new Map(QUESTIONS.map(q => [q.id, q.chuong]));
+  let fixed;
+  try { fixed = buildFixedExams(active); } catch(e){ check("dựng đề cố định", false, e.message); return {ok:false, text: out.join("\n")}; }
+  check("có " + EXAM_COUNT + " đề cố định", fixed.length === EXAM_COUNT);
+  const seen = new Map();
+  let dup = 0;
+  const nineCount = new Array(NUM_CHAPTERS).fill(0);
+  fixed.forEach((ex, e) => {
+    check("Đề " + (e + 1) + " đủ " + EXAM_SIZE + " câu", ex.length === EXAM_SIZE, String(ex.length));
+    check("Đề " + (e + 1) + " không lặp câu trong đề", new Set(ex).size === ex.length);
+    const cnt = new Array(NUM_CHAPTERS).fill(0);
+    ex.forEach(id => { cnt[chOf.get(id) - 1]++; if(seen.has(id)) dup++; else seen.set(id, e + 1); });
+    const nines = cnt.filter(n => n === 9).length, eights = cnt.filter(n => n === 8).length;
+    check("Đề " + (e + 1) + " 4 chương × 8 câu + 2 chương × 9 câu", nines === 2 && eights === 4, cnt.join("/"));
+    cnt.forEach((n, i) => { if(n === 9) nineCount[i]++; });
+  });
+  check("các đề cố định hoàn toàn không trùng câu nhau", dup === 0, "số câu trùng = " + dup + ", tổng câu dùng = " + seen.size);
+  out.push("INFO số lần mỗi chương được 9 câu qua 10 đề: " + nineCount.join(", "));
+  const again = buildFixedExams(active);
+  check("seed cố định: dựng lại cho kết quả y hệt", JSON.stringify(again) === JSON.stringify(fixed));
+  check("Đề 1 luôn cùng bộ câu", JSON.stringify(again[0]) === JSON.stringify(fixed[0]));
+  let allOk = true; const rs = [];
+  for(let t = 0; t < 200; t++){
+    const r = buildRandomExam(active);
+    const cnt = new Array(NUM_CHAPTERS).fill(0);
+    r.forEach(id => cnt[chOf.get(id) - 1]++);
+    if(r.length !== EXAM_SIZE || new Set(r).size !== r.length || cnt.filter(n => n === 9).length !== 2 || cnt.filter(n => n === 8).length !== 4) allOk = false;
+    rs.push(r.slice().sort((a, b) => a - b).join(","));
+  }
+  check("200 đề ngẫu nhiên đều đủ 50 câu, không lặp, chia 8/9 đúng", allOk);
+  check("đề ngẫu nhiên khác nhau giữa các lần", new Set(rs).size > 190, new Set(rs).size + "/200 đề khác nhau");
+  // xáo đáp án vẫn chấm đúng (hỗ trợ 2, 3, 4 phương án)
+  let shuffleOk = true;
+  for(const q of active){
+    if(isUngradable(q)) continue;
+    const base = Array.from({length: q.dapAn.length}, (_, i) => i);
+    const perm = shuffle(base, Math.random);
+    const pickedPos = perm.indexOf(q.dapAnDung);
+    if(pickedPos < 0 || perm[pickedPos] !== q.dapAnDung){ shuffleOk = false; break; }
+  }
+  check("dữ liệu câu chấm được: 2-4 đáp án, dapAnDung hợp lệ; xáo đáp án vẫn chấm đúng", shuffleOk);
+  return {ok, text: out.join("\n")};
+}
+</script>
+
+<script>
+/* ===================== GIAO DIỆN ===================== */
+const KEY = {attempt:"ktct_attempt_v1", history:"ktct_history_v1", wrong:"ktct_wrong_v1", qstats:"ktct_qstats_v1", theme:"ktct_theme", shuffleOpts:"ktct_shuffle_opts", reports:"ktct_reports_v1", reportExt:"ktct_report_ext", chProg:"ktct_chprog_v1", wrongProg:"ktct_wrongprog_v1"};
+const $app = document.getElementById("app");
+const $modal = document.getElementById("modal-root");
+const QMAP = new Map(QUESTIONS.map(q => [q.id, q]));
+const ACTIVE_QUESTIONS = getActiveQuestions(QUESTIONS);
+let FIXED = null, fixedError = "";
+try { FIXED = buildFixedExams(ACTIVE_QUESTIONS); } catch(e){ fixedError = e.message; }
+
+const store = {
+  get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ toast("Không lưu được dữ liệu trên trình duyệt"); return false; } },
+  del(k){ try { localStorage.removeItem(k); } catch(e){} }
+};
+
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if(attrs) for(const k in attrs){
+    const v = attrs[k];
+    if(v == null || v === false) continue;
+    if(k === "class") e.className = v;
+    else if(k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for(const c of kids.flat(Infinity)){
+    if(c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+function formatMathExpr(expr){
+  return String(expr)
+    .replace(/\\bar\{([A-Za-z])\}/g, "$1\u0304")
+    .replace(/\\times/g, "×")
+    .replace(/\\cdot/g, "·")
+    .replace(/\\le/g, "≤")
+    .replace(/\\ge/g, "≥")
+    .replace(/\\neq/g, "≠")
+    .trim();
+}
+function renderRichText(text){
+  const frag = document.createDocumentFragment();
+  const s = String(text ?? "");
+  const re = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\$[^$\n]+\$)/g;
+  let last = 0, m;
+  while((m = re.exec(s)) !== null){
+    if(m.index > last) frag.append(document.createTextNode(s.slice(last, m.index)));
+    const tok = m[0];
+    if(tok.startsWith("**")) frag.append(h("strong", null, tok.slice(2, -2)));
+    else if(tok.startsWith("*")) frag.append(h("em", null, tok.slice(1, -1)));
+    else if(tok.startsWith("`")) frag.append(h("code", {class: "rich-code"}, formatMathExpr(tok.slice(1, -1))));
+    else if(tok.startsWith("$")) frag.append(h("code", {class: "rich-code"}, formatMathExpr(tok.slice(1, -1))));
+    last = re.lastIndex;
+  }
+  if(last < s.length) frag.append(document.createTextNode(s.slice(last)));
+  return frag;
+}
+function svgEl(vb, cls, dPath){
+  const ns = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(ns, "svg");
+  s.setAttribute("viewBox", vb);
+  if(cls) s.setAttribute("class", cls);
+  const p = document.createElementNS(ns, "path");
+  p.setAttribute("d", dPath);
+  p.setAttribute("fill", "none");
+  p.setAttribute("stroke", "currentColor");
+  p.setAttribute("stroke-width", "1.7");
+  p.setAttribute("stroke-linecap", "round");
+  p.setAttribute("stroke-linejoin", "round");
+  s.appendChild(p);
+  return s;
+}
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+function copyText(text, msg){
+  const okMsg = msg || "Đã sao chép id";
+  const fallback = () => {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch(e){}
+    ta.remove(); toast(ok ? okMsg : "Không sao chép được");
+  };
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(() => toast(okMsg), fallback);
+  } else fallback();
+}
+function closeModal(){ $modal.replaceChildren(); }
+function showConfirm(msg, onConfirm, opts){
+  opts = opts || {};
+  const box = h("div", {class: "modal-backdrop", onclick: ev => { if(ev.target === box) closeModal(); }},
+    h("div", {class: "modal", role: "dialog", "aria-modal": "true"},
+      h("h3", null, opts.title || "Xác nhận"),
+      h("p", null, msg),
+      h("div", {class: "modal-actions"},
+        h("button", {class: "btn", type: "button", onclick: closeModal}, opts.cancelText || "Hủy"),
+        h("button", {class: "btn " + (opts.danger ? "danger-solid" : "primary"), type: "button", id: "modal-ok", onclick: () => { closeModal(); onConfirm(); }}, opts.okText || "Đồng ý"))));
+  $modal.replaceChildren(box);
+  const okBtn = document.getElementById("modal-ok");
+  if(okBtn) okBtn.focus();
+}
+function showChoiceModal(title, msg, buttons){
+  let focusEl = null;
+  const btnEls = buttons.map(b => {
+    const el = h("button", {
+      class: "btn" + (b.cls ? " " + b.cls : ""),
+      type: "button",
+      onclick: () => { closeModal(); if(b.onClick) b.onClick(); }
+    }, b.label);
+    if(b.primary && !focusEl) focusEl = el;
+    return el;
+  });
+  const box = h("div", {class: "modal-backdrop", onclick: ev => { if(ev.target === box) closeModal(); }},
+    h("div", {class: "modal", role: "dialog", "aria-modal": "true"},
+      h("h3", null, title),
+      h("p", null, msg),
+      h("div", {class: "modal-actions modal-stack"}, btnEls)));
+  $modal.replaceChildren(box);
+  if(focusEl) focusEl.focus();
+  else if(btnEls[0]) btnEls[0].focus();
+}
+function fmtDate(ts){
+  const d = new Date(ts), p = n => String(n).padStart(2, "0");
+  return p(d.getDate()) + "/" + p(d.getMonth() + 1) + "/" + d.getFullYear() + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+function pct(c, t){ return t ? Math.round(c / t * 100) : 0; }
+function emptyState(text){
+  return h("div", {class: "card empty-state"},
+    svgEl("0 0 24 24", "", "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 14l2 2 4-4"),
+    h("p", null, text));
+}
+
+/* ----- chủ đề sáng/tối ----- */
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); }
+function initTheme(){
+  let t = store.get(KEY.theme, null);
+  if(!t) t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  applyTheme(t);
+}
+function toggleTheme(){
+  const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(t); store.set(KEY.theme, t);
+  render();
+}
+
+/* ----- trạng thái ----- */
+let view = "home";
+let attempt = null;        // bài đang làm
+let timerHandle = null;
+let lastRecord = null;     // kết quả đang xem
+let reviewFilter = "all";
+let reviewChapter = 0;
+let reviewOpen = {};
+let reviewBack = "home";
+let practice = null;       // phiên ôn câu sai
+let practiceRes = null;    // kết quả phiên ôn câu sai
+let practiceChapter = 0;
+let chId = 1;
+let chCfg = {count: 20, loai: "all", src: "all", order: "rand", mode: "practice"};
+let chSess = null;         // phiên ôn tập theo chương đang làm
+let chRes = null;          // kết quả phiên ôn tập theo chương
+let repTab = "list";       // "list" | "issues"
+let repFilter = {chuong: 0, status: "all", type: "all", q: ""};
+let repOpen = {};
+let issueOpen = {};
+let fileHandle = null;
+let filePerm = typeof window.showSaveFilePicker === "function" ? "none" : "unsupported";
+
+const REPORT_TYPES = [
+  {code: "KHONG_CO_DAP_AN_DUNG", label: "Không có phương án nào đúng"},
+  {code: "NHIEU_DAP_AN_DUNG", label: "Có từ 2 phương án đúng trở lên mà không có phương án chọn cả hai/cả ba"},
+  {code: "SAI_CHINH_TA", label: "Sai chính tả / lỗi gõ"},
+  {code: "SAI_KY_HIEU", label: "Sai ký hiệu, công thức, số liệu"},
+  {code: "LOI_CAU_TU", label: "Lỗi câu từ (khó hiểu, thiếu/thừa chữ, câu bị cụt)"},
+  {code: "SAI_NOI_DUNG", label: "Sai nội dung (đề, đáp án hoặc giải thích sai kiến thức)"},
+  {code: "GIAI_THICH_LECH", label: "Giải thích không khớp câu hoặc không khớp đáp án"},
+  {code: "THIEU_PHUONG_AN", label: "Thiếu, trống hoặc bị gộp phương án"},
+  {code: "TRUNG_Y", label: "Trùng ý với câu khác"},
+  {code: "KHAC", label: "Khác"}
+];
+const REPORT_TYPE_MAP = new Map(REPORT_TYPES.map(t => [t.code, t.label]));
+
+const NO_SHUFFLE_PHRASES = ["cả a", "cả b", "cả c", "cả hai", "cả 3", "cả ba", "tất cả", "đều đúng", "đều sai", "a và b", "a, b", "b, c", "a, c", "không có", "không phương án nào", "không ý nào", "những phương án"];
+function getShuffleOpts(){ return store.get(KEY.shuffleOpts, false) === true; }
+function setShuffleOpts(v){ store.set(KEY.shuffleOpts, !!v); }
+function normalizePerm(q, perm){
+  const n = (q && Array.isArray(q.dapAn)) ? q.dapAn.length : 0;
+  const out = [], seen = new Set();
+  if(Array.isArray(perm)){
+    perm.forEach(o => {
+      if(Number.isInteger(o) && o >= 0 && o < n && !seen.has(o)){ seen.add(o); out.push(o); }
+    });
+  }
+  for(let i = 0; i < n; i++) if(!seen.has(i)) out.push(i);
+  return out;
+}
+function shouldKeepOptionOrder(q){
+  if(!q || !Array.isArray(q.dapAn) || q.dapAn.length <= 2) return true;
+  if(q.khoaDapAn === true) return true;
+  if(Array.isArray(q.canhBao) && q.canhBao.includes("KHOA_THU_TU")) return true;
+  return q.dapAn.some(txt => {
+    const s = String(txt || "").toLowerCase();
+    return NO_SHUFFLE_PHRASES.some(p => s.includes(p));
+  });
+}
+function getOptPerm(q){
+  const n = (q && Array.isArray(q.dapAn)) ? q.dapAn.length : 0;
+  const base = Array.from({length: n}, (_, i) => i);
+  if(!getShuffleOpts() || shouldKeepOptionOrder(q)) return base;
+  return shuffle(base, Math.random);
+}
+function formatCanhBaoText(code){
+  if(code === "THIEU_DAP_AN_DUNG") return "Chưa có đáp án đúng trong dữ liệu";
+  if(code === "PHUONG_AN_RONG") return "Có phương án bị mất nội dung";
+  if(code === "TRUNG_PHUONG_AN") return "Có hai phương án giống nhau";
+  if(code === "QUA_ITPHUONGAN") return "Có ít hơn 2 phương án";
+  if(code === "KHOA_THU_TU") return "Khóa thứ tự phương án (có tham chiếu giữa các đáp án)";
+  if(String(code).startsWith("IT_PHUONG_AN:")) return "Chỉ có " + String(code).split(":")[1] + " phương án";
+  return String(code);
+}
+function getCanhBaoLabels(q){
+  if(!q || !Array.isArray(q.canhBao)) return [];
+  return q.canhBao.map(formatCanhBaoText);
+}
+function getWrong(){
+  const w = store.get(KEY.wrong, []);
+  if(!Array.isArray(w)) return [];
+  return w.filter(id => QMAP.has(id) && (!LOAI_CAU_KHONG_CHAM_KHOI_DE || !isUngradable(QMAP.get(id))));
+}
+function getHistory(){
+  const list = store.get(KEY.history, []);
+  return Array.isArray(list) ? list : [];
+}
+function getStats(){
+  const s = store.get(KEY.qstats, {});
+  return (s && typeof s === "object" && !Array.isArray(s)) ? s : {};
+}
+function isValidAttempt(saved){
+  return Boolean(
+    saved && typeof saved === "object" && !Array.isArray(saved) &&
+    Array.isArray(saved.qids) && saved.qids.length > 0 && saved.qids.every(id => QMAP.has(id)) &&
+    saved.answers && typeof saved.answers === "object" && !Array.isArray(saved.answers) &&
+    saved.perm && typeof saved.perm === "object" && !Array.isArray(saved.perm)
+  );
+}
+function getSavedAttempt(){
+  const saved = store.get(KEY.attempt, null);
+  if(saved === null) return null;
+  if(!isValidAttempt(saved)){ store.del(KEY.attempt); return null; }
+  if(!saved.flags || typeof saved.flags !== "object" || Array.isArray(saved.flags)) saved.flags = {};
+  if(!Number.isInteger(saved.cur) || saved.cur < 0 || saved.cur >= saved.qids.length) saved.cur = 0;
+  return saved;
+}
+function isLastCorrect(st){
+  if(!st || !st.a) return false;
+  return typeof st.last === "boolean" ? st.last : (st.c >= st.a);
+}
+function isCurrentlyWrong(id, stats, wrongSet){
+  const st = stats[id];
+  if(st && st.a > 0) return !isLastCorrect(st);
+  return wrongSet ? wrongSet.has(id) : false;
+}
+function recordStat(stats, id, ok){
+  const cur = stats[id] || {a: 0, c: 0, last: false};
+  cur.a = (cur.a || 0) + 1;
+  if(ok) cur.c = (cur.c || 0) + 1;
+  cur.last = !!ok;
+  stats[id] = cur;
+}
+function recordAnswersBatch(results){
+  if(!Array.isArray(results) || !results.length) return {removedCount: 0};
+  const stats = getStats();
+  const wrongSet = new Set(getWrong());
+  let removedCount = 0;
+  results.forEach(({id, ok}) => {
+    recordStat(stats, id, ok);
+    if(ok){
+      if(wrongSet.delete(id)) removedCount++;
+    } else {
+      wrongSet.add(id);
+    }
+  });
+  store.set(KEY.qstats, stats);
+  store.set(KEY.wrong, Array.from(wrongSet));
+  return {removedCount};
+}
+function recordAnswerResult(id, ok){
+  const res = recordAnswersBatch([{id, ok}]);
+  return {removedFromWrong: res.removedCount > 0};
+}
+function syncWrongWithStats(){
+  const stats = getStats();
+  const wrong = getWrong();
+  if(!wrong.length) return;
+  const cleaned = wrong.filter(id => !(stats[id] && stats[id].a > 0 && isLastCorrect(stats[id])));
+  if(cleaned.length !== wrong.length) store.set(KEY.wrong, cleaned);
+}
+function saveAttempt(){ if(attempt) store.set(KEY.attempt, attempt); }
+
+/* ----- lưu & khôi phục phiên luyện tập / ôn câu sai ----- */
+function getProgKey(kind){ return kind === "ch" ? KEY.chProg : KEY.wrongProg; }
+function getProgMap(kind){
+  const raw = store.get(getProgKey(kind), {});
+  return (raw && typeof raw === "object" && !Array.isArray(raw)) ? raw : {};
+}
+function isStructurallyValidProg(raw){
+  return Boolean(
+    raw && typeof raw === "object" && !Array.isArray(raw) &&
+    Array.isArray(raw.qids) && raw.qids.length > 0 &&
+    raw.answers && typeof raw.answers === "object" && !Array.isArray(raw.answers) &&
+    raw.perm && typeof raw.perm === "object" && !Array.isArray(raw.perm)
+  );
+}
+function getSavedProg(kind, scope){
+  const map = getProgMap(kind);
+  const s = map[String(scope)];
+  if(s === undefined) return null;
+  if(!isStructurallyValidProg(s)){
+    delete map[String(scope)];
+    store.set(getProgKey(kind), map);
+    return null;
+  }
+  return s;
+}
+function saveProg(kind, scope, sess){
+  if(!sess || !Array.isArray(sess.qids) || !sess.qids.length) return false;
+  sess.updatedAt = Date.now();
+  const map = getProgMap(kind);
+  map[String(scope)] = {
+    kind,
+    scope: String(scope),
+    chuong: Number(sess.chuong) || 0,
+    mode: sess.mode || "practice",
+    cfg: sess.cfg || null,
+    qids: sess.qids.slice(),
+    perm: sess.perm || {},
+    answers: sess.answers || {},
+    flags: sess.flags || {},
+    cur: Number.isInteger(sess.cur) ? sess.cur : 0,
+    startedAt: sess.startedAt || Date.now(),
+    updatedAt: sess.updatedAt
+  };
+  return store.set(getProgKey(kind), map);
+}
+function delProg(kind, scope){
+  const map = getProgMap(kind);
+  if(Object.prototype.hasOwnProperty.call(map, String(scope))){
+    delete map[String(scope)];
+    if(Object.keys(map).length === 0) store.del(getProgKey(kind));
+    else store.set(getProgKey(kind), map);
+  }
+}
+function countProgStats(sess){
+  let total = 0, done = 0, correct = 0, wrong = 0;
+  if(!sess || !Array.isArray(sess.qids)) return {total, done, correct, wrong};
+  const ans = (sess.answers && typeof sess.answers === "object" && !Array.isArray(sess.answers)) ? sess.answers : {};
+  sess.qids.forEach(id => {
+    const q = QMAP.get(id);
+    if(!q) return;
+    total++;
+    const chosen = ans[id];
+    if(Number.isInteger(chosen) && chosen >= 0 && chosen < q.dapAn.length){
+      done++;
+      if(!isUngradable(q)){
+        if(chosen === q.dapAnDung) correct++;
+        else wrong++;
+      }
+    }
+  });
+  return {total, done, correct, wrong};
+}
+function formatChCfgSummary(cfg){
+  if(!cfg || typeof cfg !== "object") return "Bộ câu tùy chọn";
+  if(cfg.customLabel) return cfg.customLabel;
+  const loaiMap = {all: "Tất cả loại", "LÝ THUYẾT": "Lý thuyết", "THỰC HÀNH & VẬN DỤNG": "Thực hành & vận dụng"};
+  const srcMap = {all: "Tất cả câu", unseen: "Chưa làm", wrongOnce: "Đã từng sai", unseenOrWrong: "Chưa làm + đã sai"};
+  const ordMap = {rand: "Ngẫu nhiên", asc: "Theo id tăng dần"};
+  return [loaiMap[cfg.loai] || "Tất cả loại", srcMap[cfg.src] || "Tất cả câu", ordMap[cfg.order] || "Ngẫu nhiên"].join(" · ");
+}
+function getProgLabel(kind, scope){
+  if(kind === "ch") return "Luyện tập · Chương " + scope;
+  return "Ôn câu sai · " + (String(scope) === "all" ? "Tất cả chương" : "Chương " + scope);
+}
+function getAllSavedProgs(){
+  const out = [];
+  ["ch", "wrong"].forEach(kind => {
+    const map = getProgMap(kind);
+    let dirty = false;
+    Object.keys(map).forEach(scope => {
+      const s = map[scope];
+      if(!isStructurallyValidProg(s)){
+        delete map[scope]; dirty = true; return;
+      }
+      const st = countProgStats(s);
+      if(st.total === 0){
+        delete map[scope]; dirty = true; return;
+      }
+      out.push({kind, scope, sess: s, stats: st, updatedAt: s.updatedAt || s.startedAt || 0});
+    });
+    if(dirty){
+      if(Object.keys(map).length === 0) store.del(getProgKey(kind));
+      else store.set(getProgKey(kind), map);
+    }
+  });
+  return out.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+function reconcileSavedSession(kind, scope){
+  const raw = getSavedProg(kind, scope);
+  if(!raw){
+    toast("Phiên cũ không còn dùng được");
+    return {status: "invalid"};
+  }
+  const wrongSet = kind === "wrong" ? new Set(getWrong()) : null;
+  const oldCurId = (Number.isInteger(raw.cur) && raw.cur >= 0 && raw.cur < raw.qids.length) ? raw.qids[raw.cur] : undefined;
+  const seen = new Set();
+  const newQids = [], newPerm = {}, newAnswers = {}, newFlags = {};
+  const rawFlags = (raw.flags && typeof raw.flags === "object" && !Array.isArray(raw.flags)) ? raw.flags : {};
+
+  raw.qids.forEach(id => {
+    if(seen.has(id)) return;
+    const q = QMAP.get(id);
+    if(!q) return;
+    const rawAns = raw.answers[id];
+    const hasValidAns = Number.isInteger(rawAns) && rawAns >= 0 && rawAns < q.dapAn.length;
+    if(hasValidAns){
+      seen.add(id);
+      newQids.push(id);
+      newAnswers[id] = rawAns;
+      newPerm[id] = normalizePerm(q, raw.perm[id]);
+      if(rawFlags[id]) newFlags[id] = true;
+    } else {
+      if(LOAI_CAU_KHONG_CHAM_KHOI_DE && isUngradable(q)) return;
+      if(kind === "wrong" && !wrongSet.has(id)) return;
+      seen.add(id);
+      newQids.push(id);
+      newPerm[id] = normalizePerm(q, raw.perm[id]);
+      if(rawFlags[id]) newFlags[id] = true;
+    }
+  });
+
+  if(newQids.length === 0){
+    delProg(kind, scope);
+    toast("Phiên cũ không còn dùng được");
+    return {status: "invalid"};
+  }
+
+  const firstUnanswered = newQids.findIndex(id => newAnswers[id] === undefined);
+  let newCur = oldCurId !== undefined ? newQids.indexOf(oldCurId) : -1;
+  if(firstUnanswered >= 0 && (newCur < 0 || newAnswers[newQids[newCur]] !== undefined)){
+    newCur = firstUnanswered;
+  } else if(newCur < 0){
+    newCur = 0;
+  }
+
+  const sess = {
+    kind,
+    scope: String(scope),
+    chuong: kind === "ch" ? Number(scope) : (String(scope) === "all" ? 0 : Number(scope)),
+    mode: "practice",
+    cfg: raw.cfg || null,
+    qids: newQids,
+    perm: newPerm,
+    answers: newAnswers,
+    flags: newFlags,
+    cur: newCur,
+    startedAt: raw.startedAt || Date.now(),
+    updatedAt: Date.now(),
+    durationSec: 0
+  };
+
+  if(firstUnanswered === -1){
+    delProg(kind, scope);
+    return {status: "completed", sess};
+  }
+  saveProg(kind, scope, sess);
+  return {status: "ok", sess};
+}
+function saveActivePracticeProg(){
+  if(view === "chSession" && chSess && chSess.mode === "practice"){
+    saveProg("ch", chSess.chuong, chSess);
+  } else if(view === "practice" && practice){
+    saveProg("wrong", practice.scope, practice);
+  }
+}
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "hidden") saveActivePracticeProg();
+});
+window.addEventListener("pagehide", saveActivePracticeProg);
+
+/* ----- báo cáo lỗi câu hỏi & tự lưu file ----- */
+function getReports(){
+  const raw = store.get(KEY.reports, []);
+  if(!Array.isArray(raw)) return [];
+  return raw.filter(r => r && typeof r === "object" && !Array.isArray(r) && Number.isInteger(r.id) && Array.isArray(r.types));
+}
+function saveReports(list){ return store.set(KEY.reports, list); }
+function getReportById(id){ return getReports().find(r => r.id === id) || null; }
+function getReportExt(){ return store.get(KEY.reportExt, "md") === "txt" ? "txt" : "md"; }
+function setReportExt(ext){ store.set(KEY.reportExt, ext === "txt" ? "txt" : "md"); }
+
+function quoteMultiline(label, text){
+  const lines = String(text ?? "").replace(/\r\n/g, "\n").split("\n");
+  return "  > " + label + lines[0] + (lines.length > 1 ? "\n" + lines.slice(1).map(l => "  > " + l).join("\n") : "");
+}
+function buildReportsMarkdown(list){
+  const reps = (Array.isArray(list) ? list : getReports()).slice().sort((a, b) => a.id - b.id);
+  const now = new Date();
+  const pending = reps.filter(r => r.status !== "Đã xử lý").length;
+  const done = reps.length - pending;
+  const lines = [
+    "# Báo cáo lỗi câu hỏi - Ôn thi KTCT Mác - Lênin",
+    "- Xuất lúc: " + fmtDate(now.getTime()),
+    "- Tổng số báo cáo: " + reps.length + " (Chưa xử lý: " + pending + ", Đã xử lý: " + done + ")",
+    "",
+    "## Tổng hợp theo loại lỗi"
+  ];
+  let anyType = false;
+  REPORT_TYPES.forEach(t => {
+    const ids = reps.filter(r => r.types.includes(t.code)).map(r => "#" + r.id);
+    if(ids.length){
+      anyType = true;
+      lines.push("- " + t.label + ": " + ids.join(", "));
+    }
+  });
+  if(!anyType) lines.push("- (Chưa có báo cáo nào)");
+  lines.push("", "## Chi tiết");
+  reps.forEach(r => {
+    const snap = r.snapshot || {};
+    const typeNames = r.types.map(c => REPORT_TYPE_MAP.get(c) || c).join(", ");
+    let sugText = "(không nêu)";
+    if(r.suggestedAnswer){
+      if(r.suggestedAnswer.type === "none") sugText = "Không có phương án nào đúng";
+      else if(r.suggestedAnswer.type === "option") sugText = r.suggestedAnswer.letter + ". " + (r.suggestedAnswer.text || "(phương án bị mất nội dung)");
+    }
+    lines.push("### #" + r.id + " · Chương " + r.chuong + " · " + (r.loai || ""));
+    lines.push("- Loại lỗi: " + typeNames);
+    lines.push("- Trạng thái: " + (r.status || "Chưa xử lý"));
+    lines.push("- Báo lúc: " + (r.reportedAtText || r.reportedAtIso || "") + (r.updatedAtText ? " (cập nhật: " + r.updatedAtText + ")" : ""));
+    lines.push("- Nơi báo: " + (r.context || ""));
+    if(r.userChosen && r.userChosen.letter){
+      lines.push("- Đáp án đã chọn lúc báo: " + r.userChosen.letter + ". " + (r.userChosen.text || "(phương án bị mất nội dung)"));
+    }
+    lines.push("- Phương án người báo cho là đúng: " + sugText);
+    if(r.duplicateId) lines.push("- Câu trùng với: #" + String(r.duplicateId).replace(/^#/, ""));
+    if(r.proposal && r.proposal.trim()) lines.push("- Đề xuất sửa:\n" + String(r.proposal).replace(/\r\n/g, "\n").split("\n").map(l => "  " + l).join("\n"));
+    if(r.note && r.note.trim()) lines.push("- Ghi chú:\n" + String(r.note).replace(/\r\n/g, "\n").split("\n").map(l => "  " + l).join("\n"));
+    lines.push("- Nội dung câu lúc báo:");
+    lines.push(quoteMultiline("Câu hỏi: ", snap.cauHoi || ""));
+    const da = Array.isArray(snap.dapAn) ? snap.dapAn : [];
+    da.forEach((opt, idx) => {
+      const txt = String(opt ?? "").trim() === "" ? "(phương án bị mất nội dung)" : opt;
+      lines.push(quoteMultiline(String.fromCharCode(65 + idx) + ". ", txt));
+    });
+    lines.push("  > Đáp án trong dữ liệu: " + (snap.dapAnDungLetter || "không có"));
+    lines.push(quoteMultiline("Giải thích: ", snap.giaiThich || "(chưa có)"));
+    if(snap.ghiChu && String(snap.ghiChu).trim()) lines.push(quoteMultiline("Ghi chú sẵn có: ", snap.ghiChu));
+    const warns = [];
+    if(snap.nghiLoi && String(snap.nghiLoi).trim()) warns.push(snap.nghiLoi);
+    if(Array.isArray(snap.canhBao) && snap.canhBao.length) warns.push(snap.canhBao.map(formatCanhBaoText).join("; "));
+    if(warns.length) lines.push(quoteMultiline("Cảnh báo dữ liệu: ", warns.join(" | ")));
+    lines.push("");
+  });
+  return lines.join("\n").replace(/\r\n/g, "\n");
+}
+function downloadReportsFile(){
+  const md = buildReportsMarkdown(getReports());
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const stamp = d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes());
+  const ext = getReportExt();
+  const fname = "bao_cao_loi_cau_hoi_" + stamp + "." + ext;
+  try {
+    const blob = new Blob([md], {type: "text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = fname;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("Đã tải " + fname);
+  } catch(e){ toast("Không tải được file báo cáo"); }
+}
+function copyReportsMarkdown(){
+  copyText(buildReportsMarkdown(getReports()), "Đã sao chép toàn bộ báo cáo (Markdown)");
+}
+
+/* IndexedDB + File System Access API (bọc try/catch toàn bộ) */
+function openHandleDB(){
+  return new Promise((resolve, reject) => {
+    try {
+      if(!window.indexedDB){ reject(new Error("no idb")); return; }
+      const req = indexedDB.open("ktct_fs_db", 1);
+      req.onupgradeneeded = () => {
+        try { if(!req.result.objectStoreNames.contains("handles")) req.result.createObjectStore("handles"); } catch(e){}
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    } catch(e){ reject(e); }
+  });
+}
+async function idbPutHandle(handle){
+  try {
+    const db = await openHandleDB();
+    await new Promise((res, rej) => {
+      const tx = db.transaction("handles", "readwrite");
+      tx.objectStore("handles").put(handle, "report_file");
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+    db.close();
+  } catch(e){}
+}
+async function idbGetHandle(){
+  try {
+    const db = await openHandleDB();
+    const val = await new Promise((res, rej) => {
+      const tx = db.transaction("handles", "readonly");
+      const req = tx.objectStore("handles").get("report_file");
+      req.onsuccess = () => res(req.result || null);
+      req.onerror = () => rej(req.error);
+    });
+    db.close();
+    return val;
+  } catch(e){ return null; }
+}
+async function idbDelHandle(){
+  try {
+    const db = await openHandleDB();
+    await new Promise((res, rej) => {
+      const tx = db.transaction("handles", "readwrite");
+      tx.objectStore("handles").delete("report_file");
+      tx.oncomplete = () => res();
+      tx.onerror = () => rej(tx.error);
+    });
+    db.close();
+  } catch(e){}
+}
+async function initLinkedFile(){
+  if(typeof window.showSaveFilePicker !== "function"){ filePerm = "unsupported"; return; }
+  try {
+    const hdl = await idbGetHandle();
+    if(!hdl){ fileHandle = null; filePerm = "none"; return; }
+    fileHandle = hdl;
+    const perm = typeof hdl.queryPermission === "function" ? await hdl.queryPermission({mode: "readwrite"}) : "prompt";
+    filePerm = perm === "granted" ? "granted" : "prompt";
+    if(view === "reports") render();
+  } catch(e){ fileHandle = null; filePerm = "none"; }
+}
+async function syncReportsToFile(){
+  if(!fileHandle || filePerm !== "granted") return false;
+  try {
+    const writable = await fileHandle.createWritable();
+    await writable.write(buildReportsMarkdown(getReports()));
+    await writable.close();
+    return true;
+  } catch(e){
+    filePerm = "prompt";
+    toast("Không ghi được vào file tự lưu — báo cáo vẫn lưu trong trình duyệt, hãy dùng Tải file báo cáo");
+    if(view === "reports") render();
+    return false;
+  }
+}
+async function linkReportFile(){
+  if(typeof window.showSaveFilePicker !== "function"){ toast("Trình duyệt không hỗ trợ tự lưu file"); return; }
+  const ext = getReportExt();
+  try {
+    const hdl = await window.showSaveFilePicker({
+      suggestedName: "bao_cao_loi_cau_hoi." + ext,
+      types: [{description: "Markdown / Text", accept: {"text/markdown": [".md"], "text/plain": [".txt"]}}]
+    });
+    fileHandle = hdl;
+    filePerm = "granted";
+    await idbPutHandle(hdl);
+    const ok = await syncReportsToFile();
+    if(ok) toast("Đã liên kết và ghi vào " + hdl.name);
+    if(view === "reports") render();
+  } catch(e){
+    if(e && e.name === "AbortError") return;
+    toast("Không liên kết được file tự lưu");
+  }
+}
+async function regrantFilePermission(){
+  if(!fileHandle) return;
+  try {
+    const perm = await fileHandle.requestPermission({mode: "readwrite"});
+    if(perm === "granted"){
+      filePerm = "granted";
+      const ok = await syncReportsToFile();
+      if(ok) toast("Đã cấp quyền và cập nhật " + fileHandle.name);
+    } else {
+      filePerm = "prompt";
+      toast("Chưa được cấp quyền ghi file");
+    }
+    if(view === "reports") render();
+  } catch(e){ toast("Không cấp lại được quyền ghi file"); }
+}
+async function unlinkReportFile(){
+  fileHandle = null;
+  filePerm = typeof window.showSaveFilePicker === "function" ? "none" : "unsupported";
+  await idbDelHandle();
+  toast("Đã ngắt liên kết file tự lưu");
+  if(view === "reports") render();
+}
+
+function updateTopbarReportBadge(){
+  const badge = document.getElementById("topbar-rep-badge");
+  const pending = getReports().filter(r => r.status !== "Đã xử lý").length;
+  if(badge){
+    badge.textContent = String(pending);
+    badge.style.display = pending > 0 ? "" : "none";
+  }
+}
+function openReportModal(q, opts){
+  opts = opts || {};
+  const perm = normalizePerm(q, opts.perm);
+  const existing = getReportById(q.id);
+  const selTypes = new Set(existing ? existing.types : []);
+  const firstLine = String(q.cauHoi || "").split(/\r?\n/)[0];
+  let errBox = null;
+
+  const dupRow = h("div", {class: "rep-field", style: selTypes.has("TRUNG_Y") ? "" : "display:none"});
+  const dupInput = h("input", {class: "rep-input", type: "text", placeholder: "Nhập id câu trùng, ví dụ: 142", value: existing && existing.duplicateId ? existing.duplicateId : ""});
+  dupRow.append(h("label", null, "ID câu trùng"), dupInput);
+
+  const typeEls = REPORT_TYPES.map(t => {
+    const cb = h("input", {type: "checkbox", checked: selTypes.has(t.code)});
+    cb.addEventListener("change", () => {
+      if(cb.checked) selTypes.add(t.code); else selTypes.delete(t.code);
+      if(t.code === "TRUNG_Y") dupRow.style.display = cb.checked ? "" : "none";
+      if(errBox) errBox.style.display = "none";
+    });
+    return h("label", {class: "rep-chk"}, cb, h("span", null, t.label));
+  });
+
+  const sugSelect = h("select", {class: "rep-input"});
+  sugSelect.append(h("option", {value: ""}, "(Không nêu)"));
+  perm.forEach((orig, pos) => {
+    const raw = String(q.dapAn[orig] ?? "").trim();
+    const preview = raw ? (raw.length > 90 ? raw.slice(0, 90) + "…" : raw) : "(phương án bị mất nội dung)";
+    sugSelect.append(h("option", {value: String(orig)}, String.fromCharCode(65 + pos) + ". " + preview));
+  });
+  sugSelect.append(h("option", {value: "NONE"}, "Không có phương án nào đúng"));
+  if(existing && existing.suggestedAnswer){
+    if(existing.suggestedAnswer.type === "none") sugSelect.value = "NONE";
+    else if(existing.suggestedAnswer.type === "option" && Number.isInteger(existing.suggestedAnswer.index)) sugSelect.value = String(existing.suggestedAnswer.index);
+  }
+
+  const propArea = h("textarea", {class: "rep-input", placeholder: "Nhập nội dung đề xuất sửa (không bắt buộc)..."}, existing && existing.proposal ? existing.proposal : "");
+  const noteArea = h("textarea", {class: "rep-input", placeholder: "Ghi chú thêm (không bắt buộc)..."}, existing && existing.note ? existing.note : "");
+  errBox = h("div", {class: "rep-err", style: "display:none"}, "Vui lòng chọn ít nhất một loại lỗi.");
+
+  const onSave = async () => {
+    if(selTypes.size === 0){ errBox.style.display = ""; return; }
+    const now = new Date(), nowMs = now.getTime();
+    const chosenOrig = (opts.selected !== undefined && opts.selected !== null && opts.selected >= 0 && opts.selected < q.dapAn.length) ? opts.selected : -1;
+    let sugAns = null;
+    if(sugSelect.value === "NONE") sugAns = {type: "none"};
+    else if(sugSelect.value !== ""){
+      const idx = Number(sugSelect.value);
+      if(Number.isInteger(idx) && idx >= 0 && idx < q.dapAn.length){
+        sugAns = {type: "option", index: idx, letter: String.fromCharCode(65 + idx), text: q.dapAn[idx]};
+      }
+    }
+    const rec = {
+      id: q.id,
+      chuong: q.chuong,
+      loai: q.loai || "",
+      types: Array.from(selTypes),
+      status: existing ? (existing.status || "Chưa xử lý") : "Chưa xử lý",
+      reportedAtMs: existing ? existing.reportedAtMs : nowMs,
+      reportedAtIso: existing ? existing.reportedAtIso : now.toISOString(),
+      reportedAtText: existing ? existing.reportedAtText : fmtDate(nowMs),
+      updatedAtIso: existing ? now.toISOString() : "",
+      updatedAtText: existing ? fmtDate(nowMs) : "",
+      context: opts.context || (existing ? existing.context : ""),
+      userChosen: chosenOrig >= 0 ? {index: chosenOrig, letter: String.fromCharCode(65 + chosenOrig), text: q.dapAn[chosenOrig]} : (existing ? existing.userChosen : null),
+      suggestedAnswer: sugAns,
+      duplicateId: selTypes.has("TRUNG_Y") ? dupInput.value.trim() : "",
+      proposal: propArea.value,
+      note: noteArea.value,
+      snapshot: {
+        cauHoi: q.cauHoi,
+        dapAn: Array.isArray(q.dapAn) ? q.dapAn.slice() : [],
+        dapAnDungLetter: !isUngradable(q) ? String.fromCharCode(65 + q.dapAnDung) : "không có",
+        giaiThich: q.giaiThich || "",
+        ghiChu: q.ghiChu || "",
+        nghiLoi: q.nghiLoi || "",
+        canhBao: Array.isArray(q.canhBao) ? q.canhBao.slice() : []
+      }
+    };
+    const list = getReports().filter(r => r.id !== q.id);
+    list.push(rec);
+    saveReports(list);
+    closeModal();
+    updateTopbarReportBadge();
+    if(opts.btnEl){ opts.btnEl.classList.add("reported"); opts.btnEl.textContent = "⚑ Đã báo lỗi"; }
+    const synced = await syncReportsToFile();
+    toast(synced ? "Đã lưu báo cáo câu #" + q.id + " · đã ghi vào file" : "Đã lưu báo cáo câu #" + q.id);
+    if(view === "reports") render();
+  };
+
+  const onDelete = () => {
+    showConfirm("Xóa báo cáo lỗi của câu #" + q.id + "?", async () => {
+      saveReports(getReports().filter(r => r.id !== q.id));
+      updateTopbarReportBadge();
+      if(opts.btnEl){ opts.btnEl.classList.remove("reported"); opts.btnEl.textContent = "⚑ Báo lỗi"; }
+      const synced = await syncReportsToFile();
+      toast(synced ? "Đã xóa báo cáo câu #" + q.id + " · đã ghi vào file" : "Đã xóa báo cáo câu #" + q.id);
+      if(view === "reports") render();
+    }, {title: "Xóa báo cáo", okText: "Xóa", danger: true});
+  };
+
+  const box = h("div", {class: "modal-backdrop", onclick: ev => { if(ev.target === box) closeModal(); }},
+    h("div", {class: "modal modal-lg", role: "dialog", "aria-modal": "true"},
+      h("h3", null, "Báo lỗi câu hỏi #" + q.id),
+      h("div", {class: "rep-head-info"},
+        h("div", {class: "muted"}, "#" + q.id + " · Chương " + q.chuong + (q.loai ? " · " + q.loai : "")),
+        h("div", {class: "qpreview"}, firstLine)),
+      existing ? h("div", {class: "rep-notice"}, "Bạn đã báo câu này ngày " + (existing.reportedAtText || fmtDate(existing.reportedAtMs)) + "; lưu sẽ cập nhật báo cáo cũ.") : null,
+      errBox,
+      h("div", {class: "rep-field"}, h("label", null, "Chọn loại lỗi (ít nhất 1 mục)"), h("div", {class: "rep-types"}, typeEls)),
+      dupRow,
+      h("div", {class: "rep-field"}, h("label", null, "Phương án bạn cho là đúng (không bắt buộc)"), sugSelect),
+      h("div", {class: "rep-field"}, h("label", null, "Nội dung đề xuất sửa (không bắt buộc)"), propArea),
+      h("div", {class: "rep-field"}, h("label", null, "Ghi chú (không bắt buộc)"), noteArea),
+      h("div", {class: "modal-actions"},
+        existing ? h("button", {class: "btn danger", type: "button", style: "margin-right:auto", onclick: onDelete}, "Xóa báo cáo này") : null,
+        h("button", {class: "btn", type: "button", onclick: closeModal}, "Hủy"),
+        h("button", {class: "btn primary", type: "button", onclick: onSave}, "Lưu báo cáo"))));
+  $modal.replaceChildren(box);
+}
+
+/* ----- khung chung ----- */
+function topbar(inExam){
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const shufOn = getShuffleOpts();
+  const pendingRep = getReports().filter(r => r.status !== "Đã xử lý").length;
+  const inSavablePractice = (view === "chSession" && chSess && chSess.mode === "practice") || (view === "practice" && practice);
+  return h("div", {class: "topbar"}, h("div", {class: "topbar-in"},
+    h("button", {class: "brand", onclick: () => {
+      if(!inExam) goHome();
+      else if(inSavablePractice) confirmExitSavableSession("home");
+    }, title: (!inExam || inSavablePractice) ? "Về trang chủ" : ""},
+      h("span", {class: "brand-logo"}, "KT"),
+      h("span", {class: "brand-txt"}, "Ôn thi KTCT Mác - Lênin", h("small", null, "Hệ không chuyên · " + ACTIVE_QUESTIONS.length + " câu"))),
+    !inExam ? h("button", {class: "btn sm", onclick: () => { view = "reports"; render(); }},
+      "⚑ Báo cáo lỗi",
+      h("span", {class: "rep-badge", id: "topbar-rep-badge", style: pendingRep > 0 ? "" : "display:none"}, String(pendingRep))) : null,
+    !inExam ? h("button", {class: "btn sm", onclick: () => { view = "history"; render(); }}, "🕘 Lịch sử") : null,
+    !inExam ? h("button", {
+      class: "switch-btn", type: "button", role: "switch",
+      "aria-pressed": String(shufOn),
+      title: "Khi bật, xáo đáp án cho các câu không chứa đáp án tham chiếu (Cả a, b, c; Tất cả...)",
+      onclick: () => { setShuffleOpts(!shufOn); toast(!shufOn ? "Đã bật xáo thứ tự đáp án (áp dụng cho bài mới)" : "Đã tắt xáo thứ tự đáp án (áp dụng cho bài mới)"); render(); }
+    }, h("span", null, "Xáo thứ tự đáp án"), h("span", {class: "switch-track"})) : null,
+    h("button", {class: "btn icon-btn", onclick: toggleTheme, title: dark ? "Chuyển sang chế độ sáng" : "Chuyển sang chế độ tối", "aria-label": "Chế độ sáng/tối"}, dark ? "☀️" : "🌙")
+  ));
+}
+function mount(inExam, content, noScroll){
+  closeModal();
+  document.body.classList.toggle("in-session", !!inExam);
+  const kids = Array.isArray(content) ? content : [content];
+  const tb = topbar(inExam);
+  $app.replaceChildren(tb, h("div", {class: "wrap"}, ...kids));
+  document.documentElement.style.setProperty("--top-h", (tb.offsetHeight + 4) + "px");
+  if(!noScroll) window.scrollTo(0, 0);
+}
+function goHome(){ clearInterval(timerHandle); view = "home"; render(); }
+
+/* ----- thẻ câu hỏi dùng chung ----- */
+function questionCard(q, opts){
+  const perm = normalizePerm(q, opts.perm);
+  const ungradable = isUngradable(q);
+  const sel = (opts.selected === undefined || opts.selected === null || opts.selected < 0) ? null : opts.selected;
+  const locked = !!opts.reveal || !opts.onSelect;
+  const optEls = perm.map((orig, pos) => {
+    const isCorrect = !ungradable && orig === q.dapAnDung, isSel = sel === orig;
+    let cls = "opt", tag = null;
+    if(opts.reveal && !ungradable){
+      if(isCorrect){ cls += " correct"; tag = isSel ? "✓ Bạn chọn · Đúng" : "✓ Đáp án đúng"; }
+      else if(isSel){ cls += " wrong"; tag = "✗ Bạn chọn"; }
+    } else if(isSel) cls += " sel";
+    const rawTxt = String(q.dapAn[orig] ?? "");
+    const isEmpty = rawTxt.trim() === "";
+    return h("button", {class: cls, disabled: locked, type: "button", onclick: () => opts.onSelect && opts.onSelect(orig)},
+      h("span", {class: "l"}, String.fromCharCode(65 + pos)),
+      h("span", {class: isEmpty ? "t opt-empty" : "t"}, isEmpty ? "(phương án bị mất nội dung)" : rawTxt),
+      tag ? h("span", {class: "tag"}, tag) : null);
+  });
+
+  const hasWarn = Boolean((q.nghiLoi && String(q.nghiLoi).trim()) || (Array.isArray(q.canhBao) && q.canhBao.length > 0));
+  let warnBox = null;
+  let warnBtn = null;
+  if(hasWarn){
+    const wItems = getCanhBaoLabels(q);
+    warnBox = h("div", {class: "qwarn-box", style: "display:none"},
+      q.nghiLoi && String(q.nghiLoi).trim() ? h("div", null, h("b", null, "Lý do từng bị nghi lỗi: "), q.nghiLoi) : null,
+      wItems.length ? h("div", null, h("b", null, "Cảnh báo dữ liệu:"), h("ul", null, wItems.map(t => h("li", null, t)))) : null);
+    warnBtn = h("button", {class: "qwarn-chip", type: "button", title: "Xem chi tiết cảnh báo dữ liệu", onclick: () => {
+      warnBox.style.display = warnBox.style.display === "none" ? "" : "none";
+    }}, "⚠ Câu từng bị nghi lỗi");
+  }
+
+  const isRep = !!getReportById(q.id);
+  const repBtn = h("button", {class: "qrep-btn" + (isRep ? " reported" : ""), type: "button", title: "Báo lỗi câu hỏi này"}, isRep ? "⚑ Đã báo lỗi" : "⚑ Báo lỗi");
+  repBtn.addEventListener("click", () => openReportModal(q, {perm, selected: sel, context: opts.context || "", btnEl: repBtn}));
+
+  const numText = opts.num != null ? (opts.total ? "Câu " + opts.num + "/" + opts.total : "Câu " + opts.num) : null;
+  const head = h("div", {class: "qhead"},
+    numText ? h("span", {class: "qnum"}, numText) : null,
+    h("span", {class: "qchip"}, "Chương " + q.chuong),
+    q.loai ? h("span", {class: "qchip"}, q.loai) : null,
+    opts.onFlag ? h("button", {class: "btn sm", type: "button", onclick: opts.onFlag}, opts.flagged ? "🚩 Đã đánh dấu" : "🏳️ Xem lại") : null,
+    warnBtn,
+    repBtn,
+    h("button", {class: "qid", type: "button", title: "Bấm để sao chép id", onclick: () => copyText(String(q.id))}, "#" + q.id)
+  );
+  const kids = [head];
+  if(warnBox) kids.push(warnBox);
+  if(ungradable){
+    kids.push(h("div", {class: "ungradable-banner"}, "⚠ Câu này chưa có đáp án đúng trong dữ liệu (không tính điểm và không tính vào thống kê đúng/sai)."));
+  } else if(opts.reveal && opts.showVerdict){
+    if(sel === null) kids.push(h("div", {class: "verdict skip"}, "○ Chưa trả lời"));
+    else kids.push(sel === q.dapAnDung ? h("div", {class: "verdict ok"}, "✓ Chính xác") : h("div", {class: "verdict bad"}, "✗ Chưa đúng"));
+  }
+  kids.push(h("div", {class: "qtext"}, q.cauHoi), h("div", {class: "opts"}, optEls));
+  if(opts.reveal || ungradable){
+    kids.push(h("div", {class: "expl"}, h("b", null, "Giải thích"), h("div", {class: "body"}, renderRichText(q.giaiThich || "(Chưa có giải thích)"))));
+    if(q.ghiChu) kids.push(h("div", {class: "gnote"}, h("span", null, "ℹ️"), h("span", null, renderRichText(q.ghiChu))));
+  }
+  return h("div", {class: "card qcard" + (opts.anim ? " q-anim" : "")}, kids);
+}
+
+/* ===================== TRANG CHỦ ===================== */
+function renderHome(){
+  const hist = getHistory();
+  const wrongN = getWrong().length;
+  const saved = getSavedAttempt();
+  const stats = getStats();
+  let totalDone = 0, totalOk = 0;
+  ACTIVE_QUESTIONS.forEach(q => { const st = stats[q.id]; if(st && st.a > 0){ totalDone++; if(isLastCorrect(st)) totalOk++; } });
+  const totalAcc = totalDone ? pct(totalOk, totalDone) + "%" : "—";
+
+  const kids = [];
+  kids.push(h("div", {class: "hero"},
+    h("div", null,
+      h("h1", null, "Ôn thi Kinh tế chính trị Mác - Lênin"),
+      h("p", null, EXAM_COUNT + " đề cố định không trùng câu · Ôn tập từng chương · Lưu tiến độ tự động")),
+    h("div", {class: "hero-stats"},
+      h("div", {class: "hstat"}, h("b", null, totalDone + "/" + ACTIVE_QUESTIONS.length), h("span", null, "Câu đã làm")),
+      h("div", {class: "hstat"}, h("b", null, totalAcc), h("span", null, "Tỷ lệ đúng")),
+      h("div", {class: "hstat"}, h("b", null, String(wrongN)), h("span", null, "Câu đang sai")))));
+
+  if(fixedError) kids.push(h("div", {class: "advice"}, "Không dựng được đề cố định: " + fixedError));
+  if(saved && saved.qids){
+    const left = Math.max(0, Math.round((saved.startedAt + saved.durationSec * 1000 - Date.now()) / 1000));
+    const done = Object.keys(saved.answers || {}).length;
+    kids.push(h("div", {class: "banner"},
+      h("div", {class: "grow"}, h("b", null, "Bạn có bài đang làm dở: " + saved.name), h("div", {class: "muted", style: "font-size:.86rem"}, "Đã làm " + done + "/" + saved.qids.length + " câu · " + (left > 0 ? "còn " + fmtTime(left) : "đã hết giờ"))),
+      h("button", {class: "btn primary", onclick: resumeAttempt}, left > 0 ? "Tiếp tục làm" : "Xem kết quả"),
+      h("button", {class: "btn", onclick: () => showConfirm("Bỏ bài đang làm dở này?", () => { store.del(KEY.attempt); render(); }, {title: "Bỏ bài làm dở", okText: "Bỏ bài", danger: true})}, "Bỏ bài")));
+  }
+
+  /* Phiên đang làm dở (Luyện tập chương & Ôn câu sai) */
+  const savedProgs = getAllSavedProgs();
+  if(savedProgs.length > 0){
+    kids.push(h("div", {class: "prog-section"},
+      h("div", {class: "sec-head", style: "margin-top:8px"}, h("h2", null, "Phiên đang làm dở")),
+      h("div", {class: "prog-list"}, savedProgs.map(it => {
+        const label = getProgLabel(it.kind, it.scope);
+        const st = it.stats;
+        return h("div", {class: "prog-item"},
+          h("div", {class: "grow"},
+            h("div", {class: "prog-title"},
+              h("span", null, label),
+              h("span", {class: "prog-chip"}, st.done + "/" + st.total + " câu")),
+            h("div", {class: "prog-sub"},
+              "Đúng " + st.correct + " · Sai " + st.wrong + " · Cập nhật: " + fmtDate(it.updatedAt))),
+          h("div", {class: "prog-actions"},
+            h("button", {class: "btn sm primary", type: "button", onclick: () => {
+              if(it.kind === "ch") resumeChSession(Number(it.scope));
+              else resumePracticeSession(it.scope);
+            }}, "Tiếp tục"),
+            h("button", {class: "btn sm danger", type: "button", onclick: () => showConfirm("Bỏ phiên đang làm dở \"" + label + "\"? Tiến độ của phiên này sẽ bị xóa (thống kê các câu đã làm vẫn được giữ).", () => {
+              delProg(it.kind, it.scope);
+              toast("Đã bỏ phiên làm dở");
+              render();
+            }, {title: "Bỏ phiên đang làm dở", okText: "Bỏ phiên", danger: true})}, "Bỏ")));
+      }))));
+  }
+
+  /* Đề thi thử */
+  const latest = {};
+  hist.forEach(r => { if(latest[r.key] == null) latest[r.key] = r.score; });
+  const examCards = [
+    h("div", {class: "card exam-card random-card"},
+      h("div", {class: "exam-top"}, h("span", {class: "exam-num"}, "🎲 Ngẫu nhiên"), h("span", {class: "score-chip mid"}, "Mới mỗi lần")),
+      h("div", {class: "meta"}, EXAM_SIZE + " câu · " + DURATION_MIN + " phút · Rút đều 6 chương"),
+      h("button", {class: "btn primary", style: "margin-top:auto", onclick: () => beginExam("random")}, "Tạo đề ngẫu nhiên"))
+  ];
+  for(let i = 1; i <= EXAM_COUNT; i++){
+    const sc = latest[String(i)];
+    const chipCls = sc == null ? "" : (sc >= 8 ? "ok" : (sc >= 5 ? "mid" : "low"));
+    examCards.push(h("div", {class: "card exam-card"},
+      h("div", {class: "exam-top"},
+        h("span", {class: "exam-num"}, "Đề " + i),
+        sc != null ? h("span", {class: "score-chip " + chipCls}, sc + " đ") : h("span", {class: "muted", style: "font-size:.78rem"}, "Chưa làm")),
+      h("div", {class: "meta"}, EXAM_SIZE + " câu · " + DURATION_MIN + " phút"),
+      h("button", {class: "btn primary", style: "margin-top:auto", disabled: !FIXED, onclick: () => beginExam(String(i))}, "Làm bài")));
+  }
+  kids.push(h("div", {class: "sec-head"}, h("h2", null, "Đề thi thử")));
+  kids.push(h("div", {class: "grid-exams"}, examCards));
+
+  /* Ôn tập theo chương */
+  const chCards = [];
+  for(let c = 1; c <= NUM_CHAPTERS; c++){
+    const qs = ACTIVE_QUESTIONS.filter(q => q.chuong === c);
+    let done = 0, cOk = 0;
+    qs.forEach(q => { const st = stats[q.id]; if(st && st.a > 0){ done++; if(isLastCorrect(st)) cOk++; } });
+    const prog = pct(done, qs.length), acc = pct(cOk, done);
+    const barCls = done === 0 ? "c-none" : (acc > 80 ? "c-ok" : (acc >= 50 ? "c-mid" : "c-low"));
+    const chSaved = getSavedProg("ch", c);
+    const chSavedSt = chSaved ? countProgStats(chSaved) : null;
+    chCards.push(h("div", {class: "card ch-card", onclick: () => { chId = c; view = "chSetup"; render(); }},
+      h("div", {class: "exam-top"},
+        h("span", {class: "ch-badge"}, "Chương " + c),
+        h("span", {class: "muted", style: "font-size:.8rem;font-weight:600"}, done + "/" + qs.length + " câu")),
+      h("div", {class: "ch-title", title: CHAPTER_NAMES[c]}, CHAPTER_NAMES[c]),
+      chSavedSt && chSavedSt.total > 0 ? h("span", {class: "prog-chip"}, "Đang làm dở: " + chSavedSt.done + "/" + chSavedSt.total + " câu") : null,
+      h("div", {class: "ch-prog", title: "Tiến độ " + prog + "%"}, h("div", {class: barCls, style: "width:" + prog + "%"})),
+      h("div", {class: "ch-meta"},
+        h("span", null, "Tiến độ: " + prog + "%"),
+        h("span", null, "Tỷ lệ đúng: " + (done ? acc + "%" : "—"))),
+      h("div", {class: "ch-foot"},
+        h("span", {style: "font-size:.82rem;color:var(--primary-text);font-weight:600"}, "Ôn tập →"),
+        h("button", {class: "btn sm danger", type: "button", disabled: done === 0, onclick: ev => {
+          ev.stopPropagation();
+          showConfirm("Xóa toàn bộ tiến độ đã lưu của Chương " + c + "?", () => {
+            const st = getStats();
+            qs.forEach(q => { delete st[q.id]; });
+            store.set(KEY.qstats, st);
+            toast("Đã xóa tiến độ Chương " + c);
+            render();
+          }, {title: "Xóa tiến độ chương", okText: "Xóa", danger: true});
+        }}, "Xóa tiến độ"))));
+  }
+  kids.push(h("div", {class: "sec-head"}, h("h2", null, "Ôn tập theo chương")));
+  kids.push(h("div", {class: "grid-ch"}, chCards));
+
+  /* Ôn tập câu sai */
+  const wrongProgs = savedProgs.filter(it => it.kind === "wrong");
+  const wrongChipText = wrongProgs.length > 0
+    ? ("Đang làm dở: " + wrongProgs[0].stats.done + "/" + wrongProgs[0].stats.total + " câu" + (wrongProgs.length > 1 ? " (+" + (wrongProgs.length - 1) + " phiên)" : ""))
+    : null;
+  kids.push(h("div", {class: "sec-head"}, h("h2", null, "Ôn tập câu sai")));
+  kids.push(h("div", {class: "card wrong-banner"},
+    h("div", {style: "flex:1;min-width:220px"},
+      h("div", {style: "display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px"},
+        h("b", {style: "font-size:1.05rem"}, "Kho câu làm sai"),
+        h("span", {class: "badge-cnt"}, String(wrongN)),
+        wrongChipText ? h("span", {class: "prog-chip"}, wrongChipText) : null),
+      h("div", {class: "muted", style: "font-size:.88rem"}, wrongN ? "Làm lại và trả lời đúng để loại câu khỏi danh sách sai." : "Hiện không có câu sai nào.")),
+    h("button", {class: "btn primary", onclick: () => { view = "wrongSetup"; render(); }}, "Ôn câu sai")));
+
+  mount(false, kids);
+}
+
+/* ===================== LÀM BÀI ===================== */
+function startExamCore(key){
+  let ids, name;
+  if(key === "random"){ ids = buildRandomExam(ACTIVE_QUESTIONS); name = "Đề ngẫu nhiên"; }
+  else { ids = FIXED[+key - 1].slice(); name = "Đề " + key; }
+  ids = shuffle(ids, Math.random);            // xáo thứ tự câu
+  const perm = {};
+  ids.forEach(id => { perm[id] = getOptPerm(QMAP.get(id)); });
+  attempt = {key, name, qids: ids, perm, answers: {}, flags: {}, cur: 0, startedAt: Date.now(), durationSec: DURATION_MIN * 60};
+  saveAttempt();
+  openExam();
+}
+function beginExam(key){
+  if(getSavedAttempt()){
+    showConfirm("Đang có bài làm dở. Bắt đầu bài mới sẽ bỏ bài cũ. Tiếp tục?", () => startExamCore(key), {title: "Bắt đầu đề mới", okText: "Bắt đầu", danger: true});
+    return;
+  }
+  startExamCore(key);
+}
+function resumeAttempt(){
+  const saved = getSavedAttempt();
+  if(!saved){
+    toast("Không khôi phục được bài làm dở"); render(); return;
+  }
+  attempt = saved;
+  openExam();
+}
+function openExam(){
+  clearInterval(timerHandle);
+  if(remainingSec() <= 0){ toast("Hết giờ! Hệ thống tự nộp bài."); submitExam(); return; }
+  view = "exam"; renderExam(false);
+  timerHandle = setInterval(tick, 1000);
+}
+function remainingSec(){ return Math.ceil((attempt.startedAt + attempt.durationSec * 1000 - Date.now()) / 1000); }
+function applyTimerClass(el, r){
+  if(!el) return;
+  el.textContent = "⏱ " + fmtTime(r);
+  el.classList.remove("amber", "red");
+  if(r < 180) el.classList.add("red");
+  else if(r < 600) el.classList.add("amber");
+}
+function tick(){
+  if(view !== "exam" || !attempt) return;
+  const r = remainingSec();
+  applyTimerClass(document.getElementById("timer"), r);
+  if(r <= 0){ clearInterval(timerHandle); toast("Hết giờ! Hệ thống tự nộp bài."); submitExam(); }
+}
+function openNavSheet(title, subtitle, gridEl, legendEl){
+  const box = h("div", {class: "sheet-backdrop", onclick: ev => { if(ev.target === box) closeModal(); }},
+    h("div", {class: "sheet", role: "dialog", "aria-modal": "true"},
+      h("div", {class: "sheet-handle"}),
+      h("div", {style: "display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"},
+        h("b", null, title),
+        h("button", {class: "btn sm", type: "button", onclick: closeModal}, "Đóng")),
+      h("div", {class: "muted", style: "font-size:.84rem"}, subtitle),
+      gridEl, legendEl));
+  $modal.replaceChildren(box);
+}
+function makeExamNavGrid(a, onJump){
+  return h("div", {class: "nav-grid"}, a.qids.map((qid, i) => {
+    let cls = "nbtn";
+    if(a.answers[qid] !== undefined) cls += " done";
+    if(a.flags[qid]) cls += " flag";
+    if(i === a.cur) cls += " cur";
+    return h("button", {type: "button", title: "Câu " + (i + 1), class: cls, onclick: () => onJump(i)}, String(i + 1));
+  }));
+}
+function renderExam(noScroll){
+  const a = attempt, total = a.qids.length;
+  const id = a.qids[a.cur], q = QMAP.get(id);
+  const answered = Object.keys(a.answers).length;
+  const progPct = pct(answered, total);
+  const card = questionCard(q, {
+    num: a.cur + 1, total, perm: a.perm[id], selected: a.answers[id], reveal: false, flagged: !!a.flags[id], anim: !noScroll, context: "Làm bài - " + a.name,
+    onSelect: orig => { a.answers[id] = orig; saveAttempt(); renderExam(true); },
+    onFlag: () => { if(a.flags[id]) delete a.flags[id]; else a.flags[id] = true; saveAttempt(); renderExam(true); }
+  });
+  const legend = () => h("div", {class: "legend"}, h("span", null, h("i", {class: "d"}), "Đã làm"), h("span", null, h("i"), "Chưa làm"), h("span", null, h("i", {class: "f"}), "Đánh dấu"));
+  const nav = h("div", {class: "card nav-panel"},
+    h("b", null, "Bảng câu hỏi"),
+    h("div", {class: "muted", style: "font-size:.84rem"}, "Đã làm " + answered + "/" + total + " · Đánh dấu " + Object.keys(a.flags).length),
+    makeExamNavGrid(a, i => { a.cur = i; saveAttempt(); renderExam(false); }),
+    legend(),
+    h("div", {class: "actions"}, h("button", {class: "btn primary", style: "width:100%", onclick: confirmSubmit}, "Nộp bài")));
+
+  const sticky = h("div", {class: "exam-sticky"},
+    h("div", {class: "exam-sticky-in"},
+      h("div", {class: "title"}, a.name),
+      h("div", {class: "timer", id: "timer"}, "⏱ " + fmtTime(remainingSec())),
+      h("button", {class: "btn primary sm", type: "button", onclick: confirmSubmit}, "Nộp bài")),
+    h("div", {class: "progress-thin"}, h("div", {style: "width:" + progPct + "%"})));
+
+  const prev = h("button", {class: "btn", disabled: a.cur === 0, onclick: () => { a.cur--; saveAttempt(); renderExam(false); }}, "← Câu trước");
+  const next = h("button", {class: "btn", disabled: a.cur === total - 1, onclick: () => { a.cur++; saveAttempt(); renderExam(false); }}, "Câu sau →");
+  const mobBar = h("div", {class: "mob-bar"},
+    h("button", {class: "btn", disabled: a.cur === 0, onclick: () => { a.cur--; saveAttempt(); renderExam(false); }}, "← Trước"),
+    h("button", {class: "btn", onclick: () => { if(a.flags[id]) delete a.flags[id]; else a.flags[id] = true; saveAttempt(); renderExam(true); }}, a.flags[id] ? "🚩 Bỏ dấu" : "🏳️ Đánh dấu"),
+    h("button", {class: "btn primary", disabled: a.cur === total - 1, onclick: () => { a.cur++; saveAttempt(); renderExam(false); }}, "Sau →"));
+  const mobFab = h("button", {class: "btn primary mob-fab", type: "button", onclick: () => openNavSheet(
+    "Bảng câu hỏi (" + answered + "/" + total + ")",
+    "Đánh dấu: " + Object.keys(a.flags).length,
+    makeExamNavGrid(a, i => { closeModal(); a.cur = i; saveAttempt(); renderExam(false); }),
+    legend()
+  )}, "▦ Câu " + (a.cur + 1) + "/" + total);
+
+  mount(true, [sticky, h("div", {class: "exam-grid"}, h("div", null, card, h("div", {class: "actions desk-actions"}, prev, h("span", {class: "sp"}), next)), nav), mobFab, mobBar], noScroll);
+  applyTimerClass(document.getElementById("timer"), remainingSec());
+}
+function confirmSubmit(){
+  const a = attempt, un = a.qids.length - Object.keys(a.answers).length, fl = Object.keys(a.flags).length;
+  let msg = "Xác nhận nộp bài?";
+  if(un > 0) msg += "\n• Còn " + un + " câu chưa làm (tính là sai).";
+  if(fl > 0) msg += "\n• Có " + fl + " câu đang đánh dấu xem lại.";
+  showConfirm(msg, submitExam, {title: "Nộp bài thi", okText: "Nộp bài"});
+}
+function submitExam(){
+  if(!attempt) return;
+  clearInterval(timerHandle);
+  const a = attempt;
+  const byChapter = {};
+  for(let c = 1; c <= NUM_CHAPTERS; c++) byChapter[c] = {c: 0, t: 0};
+  const items = [], answeredBatch = [];
+  let correct = 0, gradableTotal = 0;
+  a.qids.forEach(id => {
+    const q = QMAP.get(id), chosen = a.answers[id] === undefined ? -1 : a.answers[id];
+    const ungr = isUngradable(q);
+    if(!ungr){
+      gradableTotal++;
+      const ok = chosen === q.dapAnDung;
+      byChapter[q.chuong].t++;
+      if(chosen >= 0) answeredBatch.push({id, ok});
+      if(ok){ correct++; byChapter[q.chuong].c++; }
+    }
+    items.push([id, chosen, normalizePerm(q, a.perm[id])]);
+  });
+  recordAnswersBatch(answeredBatch);
+  const used = Math.min(a.durationSec, Math.round((Date.now() - a.startedAt) / 1000));
+  const scoreBase = gradableTotal || a.qids.length;
+  const record = {time: Date.now(), key: a.key, name: a.name, total: scoreBase, correct, score: fmtScore(correct, scoreBase), usedSec: used, byChapter, items, flags: Object.keys(a.flags).map(Number)};
+  const hist = getHistory(); hist.unshift(record);
+  store.set(KEY.history, hist.slice(0, 30));
+  store.del(KEY.attempt);
+  attempt = null; lastRecord = record; reviewFilter = "all"; reviewChapter = 0; reviewOpen = {}; reviewBack = "result";
+  view = "result"; render();
+}
+
+/* ===================== KẾT QUẢ ===================== */
+function chapterAdvice(rec){
+  const low = [];
+  for(let c = 1; c <= NUM_CHAPTERS; c++){
+    const s = rec.byChapter[c];
+    if(s && s.t > 0 && pct(s.c, s.t) < LOW_PERCENT) low.push({c, cCount: s.c, tCount: s.t, p: pct(s.c, s.t)});
+  }
+  return low.sort((a, b) => a.p - b.p);
+}
+function gradeInfo(score){
+  if(score >= 8.5) return {label: "Xuất sắc", cls: "ok", stroke: "var(--ok)"};
+  if(score >= 7.0) return {label: "Giỏi", cls: "ok", stroke: "var(--ok)"};
+  if(score >= 5.5) return {label: "Khá", cls: "mid", stroke: "var(--primary)"};
+  if(score >= 5.0) return {label: "Trung bình", cls: "warn", stroke: "var(--warn)"};
+  return {label: "Cần cố gắng", cls: "bad", stroke: "var(--bad)"};
+}
+function scoreRingSvg(score, strokeColor){
+  const ns = "http://www.w3.org/2000/svg";
+  const r = 52, circ = 2 * Math.PI * r;
+  const dash = circ * (1 - Math.max(0, Math.min(10, score)) / 10);
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 128 128");
+  const bg = document.createElementNS(ns, "circle");
+  bg.setAttribute("class", "ring-bg"); bg.setAttribute("cx", "64"); bg.setAttribute("cy", "64"); bg.setAttribute("r", String(r));
+  const fg = document.createElementNS(ns, "circle");
+  fg.setAttribute("class", "ring-fg"); fg.setAttribute("cx", "64"); fg.setAttribute("cy", "64"); fg.setAttribute("r", String(r));
+  fg.setAttribute("stroke", strokeColor);
+  fg.setAttribute("stroke-dasharray", circ.toFixed(1));
+  fg.setAttribute("stroke-dashoffset", dash.toFixed(1));
+  svg.append(bg, fg);
+  return h("div", {class: "ring-wrap"}, svg, h("div", {class: "ring-center"}, h("b", null, String(score)), h("span", null, "thang 10")));
+}
+function renderResult(){
+  const rec = lastRecord;
+  const low = chapterAdvice(rec);
+  const gr = gradeInfo(rec.score);
+  const chart = [];
+  for(let c = 1; c <= NUM_CHAPTERS; c++){
+    const s = rec.byChapter[c] || {c: 0, t: 0}, p = pct(s.c, s.t), isLow = s.t > 0 && p < LOW_PERCENT;
+    chart.push(h("div", {class: "chart-row" + (isLow ? " low" : "")},
+      h("div", {class: "lab"}, "Chương " + c),
+      h("div", {class: "bar"}, h("div", {class: "fill " + (p > 80 ? "g" : p >= LOW_PERCENT ? "y" : "r"), style: "width:" + p + "%"})),
+      h("div", {style: "font-size:.86rem;font-weight:600;text-align:right"}, s.c + "/" + s.t + " (" + p + "%)")));
+  }
+
+  const weakCard = h("div", {class: "card", style: "margin-top:14px"},
+    h("h3", null, "Chương cần ôn"),
+    low.length
+      ? low.map(w => h("div", {class: "weak-item"},
+          h("div", null, h("b", null, "Nên ôn lại Chương " + w.c + " (" + w.p + "%)"), h("div", {class: "muted", style: "font-size:.82rem"}, CHAPTER_NAMES[w.c] + " · đúng " + w.cCount + "/" + w.tCount)),
+          h("button", {class: "btn sm primary", onclick: () => { chId = w.c; view = "chSetup"; render(); }}, "Ôn chương này")))
+      : h("div", {class: "advice good", style: "margin-top:0"}, "Không có chương nào dưới " + LOW_PERCENT + "%. Rất tốt!"));
+
+  const skipped = rec.items.filter(it => it[1] < 0).length;
+  const wrongOnly = Math.max(0, rec.total - rec.correct - skipped);
+  mount(false, [
+    h("div", {class: "card"},
+      h("h2", {style: "margin-bottom:14px"}, "Kết quả · " + rec.name),
+      h("div", {class: "res-hero"},
+        scoreRingSvg(rec.score, gr.stroke),
+        h("div", null,
+          h("div", {class: "grade-pill " + gr.cls}, gr.label),
+          h("div", {class: "res-stats"},
+            h("div", {class: "stat"}, h("span", null, "Số câu đúng"), h("b", {style: "color:var(--ok-text)"}, rec.correct + "/" + rec.total)),
+            h("div", {class: "stat"}, h("span", null, "Số câu sai"), h("b", {style: "color:var(--bad-text)"}, String(wrongOnly))),
+            h("div", {class: "stat"}, h("span", null, "Chưa làm"), h("b", null, String(skipped))),
+            h("div", {class: "stat"}, h("span", null, "Thời gian"), h("b", null, fmtTime(rec.usedSec) + " / " + fmtTime(DURATION_MIN * 60))))))),
+    h("div", {class: "card", style: "margin-top:14px"}, h("h3", null, "Tỷ lệ đúng theo chương"), chart),
+    weakCard,
+    h("div", {class: "actions"},
+      h("button", {class: "btn primary", onclick: () => { reviewFilter = "all"; reviewChapter = 0; reviewOpen = {}; reviewBack = "result"; view = "review"; render(); }}, "Xem lại toàn bộ bài"),
+      h("button", {class: "btn", onclick: () => { view = "wrongSetup"; render(); }}, "Ôn câu sai"),
+      h("button", {class: "btn", onclick: () => beginExam(rec.key)}, "Làm lại đề này"),
+      h("button", {class: "btn", onclick: goHome}, "Về trang chủ"))
+  ]);
+}
+function renderReview(){
+  const rec = lastRecord;
+  const flagSet = new Set(rec.flags || []);
+  const entries = rec.items.map((it, i) => ({i, q: QMAP.get(it[0]), chosen: it[1], perm: it[2], flagged: flagSet.has(it[0])})).filter(e => e.q);
+  const status = e => isUngradable(e.q) ? "skip" : (e.chosen < 0 ? "skip" : (e.chosen === e.q.dapAnDung ? "ok" : "bad"));
+  const counts = {
+    all: entries.length,
+    bad: entries.filter(e => status(e) === "bad").length,
+    ok: entries.filter(e => status(e) === "ok").length,
+    skip: entries.filter(e => status(e) === "skip").length,
+    flag: entries.filter(e => e.flagged).length
+  };
+  const shown = entries.filter(e => {
+    if(reviewChapter && e.q.chuong !== reviewChapter) return false;
+    if(reviewFilter === "bad") return status(e) === "bad";
+    if(reviewFilter === "ok") return status(e) === "ok";
+    if(reviewFilter === "skip") return status(e) === "skip";
+    if(reviewFilter === "flag") return e.flagged;
+    return true;
+  });
+  const allOpen = shown.length > 0 && shown.every(e => reviewOpen[e.q.id]);
+  const tab = (k, label) => h("button", {class: "tab" + (reviewFilter === k ? " on" : ""), onclick: () => { reviewFilter = k; renderReview(); }}, label + " (" + counts[k] + ")");
+  const chTab = (c, label) => h("button", {class: "tab" + (reviewChapter === c ? " on" : ""), onclick: () => { reviewChapter = c; renderReview(); }}, label);
+
+  mount(false, [
+    h("div", {class: "actions", style: "margin-top:0"},
+      h("button", {class: "btn", onclick: () => { view = reviewBack === "history" ? "history" : "result"; render(); }}, "← Quay lại"),
+      h("h2", {style: "margin:0;flex:1"}, "Xem lại · " + rec.name + " (" + rec.correct + "/" + rec.total + ")"),
+      shown.length ? h("button", {class: "btn sm", onclick: () => { shown.forEach(e => { if(allOpen) delete reviewOpen[e.q.id]; else reviewOpen[e.q.id] = true; }); renderReview(); }}, allOpen ? "Thu gọn" : "Mở tất cả") : null),
+    h("div", {class: "tabs"}, tab("all", "Tất cả"), tab("bad", "Sai"), tab("ok", "Đúng"), tab("skip", "Chưa làm"), tab("flag", "Đánh dấu")),
+    h("div", {class: "tabs"}, chTab(0, "Tất cả chương"), [1, 2, 3, 4, 5, 6].map(c => chTab(c, "C" + c))),
+    shown.length
+      ? h("div", {class: "list"}, shown.map(e => {
+          const st = status(e), isOpen = !!reviewOpen[e.q.id];
+          const badge = st === "ok" ? h("span", {class: "score-chip ok"}, "✓ Đúng") : (st === "bad" ? h("span", {class: "score-chip low"}, "✗ Sai") : h("span", {class: "score-chip mid"}, "○ Chưa làm"));
+          return h("div", {class: "rev-item"},
+            h("button", {class: "rev-head", type: "button", onclick: () => { if(isOpen) delete reviewOpen[e.q.id]; else reviewOpen[e.q.id] = true; renderReview(); }},
+              h("span", {class: "qnum"}, "Câu " + (e.i + 1)),
+              h("span", {class: "rev-title"}, e.q.cauHoi),
+              badge,
+              h("span", {class: "muted", style: "font-size:.82rem"}, isOpen ? "▲" : "▼")),
+            isOpen ? h("div", {class: "rev-body"}, questionCard(e.q, {num: e.i + 1, total: rec.total, perm: e.perm, selected: e.chosen, reveal: true, showVerdict: true, context: "Xem lại - " + rec.name})) : null);
+        }))
+      : emptyState("Không có câu nào khớp bộ lọc.")
+  ]);
+}
+
+/* ===================== ÔN CÂU SAI ===================== */
+function wrongScopeLabel(scope){ return String(scope) === "all" ? "Tất cả chương" : "Chương " + scope; }
+function confirmExitSavableSession(dest){
+  const isCh = view === "chSession" && chSess && chSess.mode === "practice";
+  const isPr = view === "practice" && practice;
+  if(!isCh && !isPr) return;
+  const s = isCh ? chSess : practice;
+  const done = Object.keys(s.answers || {}).length;
+  const total = s.qids.length;
+  showChoiceModal(
+    "Thoát phiên làm bài?",
+    "Bạn đã làm " + done + "/" + total + " câu. Chọn cách thoát:",
+    [
+      {label: "Tiếp tục làm"},
+      {label: "Kết thúc và xem kết quả", cls: "danger", onClick: () => {
+        if(isCh) finishChSession();
+        else finishPracticeSession();
+      }},
+      {label: "Lưu và thoát", cls: "primary", primary: true, onClick: () => {
+        if(isCh){
+          saveProg("ch", s.chuong, s);
+          chSess = null;
+          view = dest || "chSetup";
+        } else {
+          saveProg("wrong", s.scope, s);
+          practice = null;
+          view = dest || "wrongSetup";
+        }
+        toast("Đã lưu tiến độ, bạn có thể làm tiếp sau");
+        render();
+      }}
+    ]
+  );
+}
+function renderWrongSetup(){
+  const w = getWrong(), byC = {};
+  w.forEach(id => { const c = QMAP.get(id).chuong; byC[c] = (byC[c] || 0) + 1; });
+  const scope = practiceChapter === 0 ? "all" : String(practiceChapter);
+  const saved = getSavedProg("wrong", scope);
+  const savedSt = saved ? countProgStats(saved) : null;
+
+  const seg = (c, label, n) => {
+    const sc = c === 0 ? "all" : String(c);
+    const hasSaved = !!getSavedProg("wrong", sc);
+    return h("button", {type: "button", class: "seg-btn" + (practiceChapter === c ? " on" : ""), onclick: () => { practiceChapter = c; render(); }},
+      label + " (" + n + ")" + (hasSaved ? " •" : ""));
+  };
+  const segs = [seg(0, "Tất cả", w.length)];
+  for(let c = 1; c <= NUM_CHAPTERS; c++) segs.push(seg(c, "Chương " + c, byC[c] || 0));
+  const n = practiceChapter === 0 ? w.length : (byC[practiceChapter] || 0);
+
+  const resumeCard = (saved && savedSt && savedSt.total > 0) ? h("div", {class: "resume-card"},
+    h("h3", null, "Đang có phiên ôn câu sai làm dở · " + wrongScopeLabel(scope)),
+    h("div", {class: "resume-meta"},
+      "Đã làm " + savedSt.done + "/" + savedSt.total + " câu · Đúng " + savedSt.correct + " · Sai " + savedSt.wrong + " · Cập nhật: " + fmtDate(saved.updatedAt || saved.startedAt || Date.now())),
+    h("div", {class: "actions", style: "margin-top:8px"},
+      h("button", {class: "btn primary", type: "button", onclick: () => resumePracticeSession(scope)}, "Tiếp tục"),
+      h("button", {class: "btn", type: "button", onclick: () => showChoiceModal(
+        "Làm lại từ đầu",
+        "Chọn bộ câu để bắt đầu lại phiên ôn câu sai (" + wrongScopeLabel(scope) + "):",
+        [
+          {label: "Hủy"},
+          {label: "Lấy lại danh sách câu sai hiện tại", onClick: () => startPracticeCore(scope)},
+          {label: "Cùng bộ câu của phiên này", cls: "primary", primary: true, onClick: () => restartPracticeSameSet(scope, saved.qids)}
+        ]
+      )}, "Làm lại từ đầu"),
+      h("button", {class: "btn danger", type: "button", onclick: () => showConfirm("Bỏ phiên ôn câu sai đang làm dở này?", () => {
+        delProg("wrong", scope);
+        toast("Đã bỏ phiên làm dở");
+        render();
+      }, {title: "Bỏ phiên làm dở", okText: "Bỏ phiên", danger: true})}, "Bỏ phiên này"))) : null;
+
+  const hasAnySaved = Object.keys(getProgMap("wrong")).length > 0;
+  mount(false, [
+    h("div", {class: "actions", style: "margin-top:0"},
+      h("button", {class: "btn", onclick: goHome}, "← Trang chủ"),
+      h("h2", {style: "margin:0"}, "Ôn tập câu sai")),
+    resumeCard,
+    (w.length === 0 && !hasAnySaved)
+      ? h("div", {style: "margin-top:12px"}, emptyState("Bạn chưa có câu sai nào trong danh sách. Hãy làm đề thi hoặc ôn theo chương!"))
+      : h("div", {class: "card", style: "margin-top:12px"},
+          h("p", {class: "muted", style: "margin-top:0"}, "Chọn đáp án để xem giải thích ngay. Trả lời đúng câu nào thì câu đó được loại khỏi danh sách sai."),
+          h("div", {class: "setup-row"}, h("span", {class: "setup-lab"}, "Lọc theo chương"), h("div", {class: "seg-group"}, segs)),
+          h("div", {class: "actions"},
+            h("button", {class: "btn primary", disabled: n === 0, onclick: startPractice}, n ? "Bắt đầu ôn " + n + " câu" : "Không có câu sai"),
+            h("button", {class: "btn", onclick: goHome}, "Về trang chủ")))
+  ]);
+}
+function startPractice(){
+  const scope = practiceChapter === 0 ? "all" : String(practiceChapter);
+  if(getSavedProg("wrong", scope)){
+    showChoiceModal(
+      "Đang có phiên làm dở",
+      "Đang có phiên làm dở. Bắt đầu phiên mới sẽ xóa phiên cũ.",
+      [
+        {label: "Hủy"},
+        {label: "Bắt đầu phiên mới", cls: "danger", onClick: () => startPracticeCore(scope)},
+        {label: "Tiếp tục phiên cũ", cls: "primary", primary: true, onClick: () => resumePracticeSession(scope)}
+      ]
+    );
+    return;
+  }
+  startPracticeCore(scope);
+}
+function startPracticeCore(scope){
+  const chNum = String(scope) === "all" ? 0 : Number(scope);
+  let ids = getWrong().filter(id => chNum === 0 || QMAP.get(id).chuong === chNum);
+  if(!ids.length){
+    delProg("wrong", scope);
+    toast("Không còn câu sai nào trong phạm vi này");
+    render();
+    return;
+  }
+  ids = shuffle(ids, Math.random);
+  const perm = {};
+  ids.forEach(id => { perm[id] = getOptPerm(QMAP.get(id)); });
+  practice = {kind: "wrong", scope: String(scope), chuong: chNum, qids: ids, perm, answers: {}, flags: {}, cur: 0, startedAt: Date.now(), updatedAt: Date.now()};
+  saveProg("wrong", scope, practice);
+  practiceChapter = chNum;
+  view = "practice"; renderPractice(false);
+}
+function restartPracticeSameSet(scope, qids){
+  const chNum = String(scope) === "all" ? 0 : Number(scope);
+  let ids = (Array.isArray(qids) ? qids : []).filter(id => QMAP.has(id) && (!LOAI_CAU_KHONG_CHAM_KHOI_DE || !isUngradable(QMAP.get(id))));
+  if(!ids.length){
+    delProg("wrong", scope);
+    toast("Không còn câu hợp lệ để làm lại");
+    render();
+    return;
+  }
+  ids = shuffle(ids, Math.random);
+  const perm = {};
+  ids.forEach(id => { perm[id] = getOptPerm(QMAP.get(id)); });
+  practice = {kind: "wrong", scope: String(scope), chuong: chNum, qids: ids, perm, answers: {}, flags: {}, cur: 0, startedAt: Date.now(), updatedAt: Date.now()};
+  saveProg("wrong", scope, practice);
+  practiceChapter = chNum;
+  view = "practice"; renderPractice(false);
+}
+function resumePracticeSession(scope){
+  const res = reconcileSavedSession("wrong", scope);
+  if(res.status === "invalid"){ render(); return; }
+  practice = res.sess;
+  practiceChapter = practice.chuong;
+  if(res.status === "completed"){
+    finishPracticeSession();
+    return;
+  }
+  view = "practice"; renderPractice(false);
+}
+function selectPracticeAnswer(orig){
+  const p = practice;
+  if(!p) return;
+  const id = p.qids[p.cur], q = QMAP.get(id);
+  if(!q || p.answers[id] !== undefined) return;
+  p.answers[id] = orig;
+  if(!isUngradable(q)){
+    const ok = orig === q.dapAnDung;
+    const {removedFromWrong} = recordAnswerResult(id, ok);
+    if(ok && removedFromWrong) toast("Đúng! Đã loại khỏi danh sách câu sai");
+  }
+  saveProg("wrong", p.scope, p);
+  renderPractice(true);
+}
+function renderPractice(noScroll){
+  const p = practice, total = p.qids.length;
+  const id = p.qids[p.cur], q = QMAP.get(id);
+  const chosen = p.answers[id];
+  const answeredCount = Object.keys(p.answers).length;
+  let okN = 0, badN = 0;
+  p.qids.forEach(qid => {
+    const qq = QMAP.get(qid);
+    if(p.answers[qid] !== undefined && qq && !isUngradable(qq)){
+      if(p.answers[qid] === qq.dapAnDung) okN++; else badN++;
+    }
+  });
+  const locked = chosen !== undefined;
+  const scopeLbl = wrongScopeLabel(p.scope);
+  const card = questionCard(q, {
+    num: p.cur + 1, total, perm: p.perm[id], selected: chosen, reveal: locked, showVerdict: locked, flagged: !!p.flags[id], anim: !noScroll, context: "Ôn câu sai - " + scopeLbl,
+    onSelect: locked ? null : selectPracticeAnswer,
+    onFlag: () => { if(p.flags[id]) delete p.flags[id]; else p.flags[id] = true; saveProg("wrong", p.scope, p); renderPractice(true); }
+  });
+  const legend = () => h("div", {class: "legend"}, h("span", null, h("i", {class: "ok"}), "Đúng"), h("span", null, h("i", {class: "bad"}), "Sai"), h("span", null, h("i"), "Chưa làm"), h("span", null, h("i", {class: "f"}), "Đánh dấu"));
+  const allDone = answeredCount >= total;
+
+  const nav = h("div", {class: "card nav-panel"},
+    h("b", null, "Bảng câu hỏi"),
+    h("div", {class: "muted", style: "font-size:.84rem"}, "Đã làm " + answeredCount + "/" + total + " · Đánh dấu " + Object.keys(p.flags).length),
+    makeChNavGrid(p, true, i => { p.cur = i; saveProg("wrong", p.scope, p); renderPractice(false); }),
+    legend(),
+    h("div", {class: "actions"},
+      h("button", {class: "btn primary", style: "width:100%", onclick: allDone ? finishPracticeSession : confirmFinishPractice}, allDone ? "Xem tổng kết" : "Kết thúc sớm")));
+
+  const headRight = h("div", {class: "live-bar"},
+    h("span", {class: "live-ok"}, "✓ " + okN),
+    h("span", {class: "live-bad"}, "✗ " + badN),
+    h("span", {class: "muted"}, "Còn " + (total - answeredCount)));
+
+  const sticky = h("div", {class: "exam-sticky"},
+    h("div", {class: "exam-sticky-in"},
+      h("button", {class: "btn sm", type: "button", onclick: () => confirmExitSavableSession("wrongSetup")}, "← Thoát"),
+      h("div", {class: "title"}, "Ôn câu sai · " + scopeLbl),
+      headRight,
+      h("button", {class: "btn sm " + (allDone ? "primary" : "danger"), type: "button", onclick: allDone ? finishPracticeSession : confirmFinishPractice}, allDone ? "Tổng kết" : "Kết thúc")),
+    h("div", {class: "progress-thin"}, h("div", {style: "width:" + pct(answeredCount, total) + "%"})));
+
+  const prev = h("button", {class: "btn", disabled: p.cur === 0, onclick: () => { p.cur--; saveProg("wrong", p.scope, p); renderPractice(false); }}, "← Câu trước");
+  const next = h("button", {class: "btn", disabled: p.cur === total - 1, onclick: () => { p.cur++; saveProg("wrong", p.scope, p); renderPractice(false); }}, "Câu sau →");
+  const endBtn = h("button", {class: "btn " + (allDone ? "primary" : "danger"), onclick: allDone ? finishPracticeSession : confirmFinishPractice}, allDone ? "Xem tổng kết" : "Kết thúc sớm");
+  const mobBar = h("div", {class: "mob-bar"},
+    h("button", {class: "btn", disabled: p.cur === 0, onclick: () => { p.cur--; saveProg("wrong", p.scope, p); renderPractice(false); }}, "← Trước"),
+    h("button", {class: "btn", onclick: () => { if(p.flags[id]) delete p.flags[id]; else p.flags[id] = true; saveProg("wrong", p.scope, p); renderPractice(true); }}, p.flags[id] ? "🚩 Bỏ dấu" : "🏳️ Đánh dấu"),
+    h("button", {class: "btn primary", disabled: p.cur === total - 1, onclick: () => { p.cur++; saveProg("wrong", p.scope, p); renderPractice(false); }}, "Sau →"));
+  const mobFab = h("button", {class: "btn primary mob-fab", type: "button", onclick: () => openNavSheet(
+    "Bảng câu hỏi (" + answeredCount + "/" + total + ")",
+    "Đánh dấu: " + Object.keys(p.flags).length,
+    makeChNavGrid(p, true, i => { closeModal(); p.cur = i; saveProg("wrong", p.scope, p); renderPractice(false); }),
+    legend()
+  )}, "▦ Câu " + (p.cur + 1) + "/" + total);
+
+  mount(true, [sticky, h("div", {class: "exam-grid"}, h("div", null, card, h("div", {class: "actions desk-actions"}, prev, next, h("span", {class: "sp"}), endBtn)), nav), mobFab, mobBar], noScroll);
+}
+function confirmFinishPractice(){
+  const p = practice;
+  if(!p) return;
+  const un = p.qids.length - Object.keys(p.answers).length;
+  let msg = "Kết thúc phiên ôn câu sai?";
+  if(un > 0) msg += "\nCòn " + un + " câu chưa làm (sẽ được giữ nguyên trong danh sách câu sai).";
+  showConfirm(msg, finishPracticeSession, {title: "Kết thúc ôn câu sai", okText: "Kết thúc"});
+}
+function finishPracticeSession(){
+  if(!practice) return;
+  const p = practice;
+  let correct = 0, wrongCount = 0, skipped = 0;
+  const items = [];
+  p.qids.forEach((id, i) => {
+    const q = QMAP.get(id), chosen = p.answers[id] === undefined ? -1 : p.answers[id];
+    if(!q || isUngradable(q)){
+      // Không tính vào đúng/sai
+    } else if(chosen < 0){
+      skipped++;
+    } else {
+      if(chosen === q.dapAnDung) correct++; else wrongCount++;
+    }
+    if(q) items.push({num: i + 1, id, chosen, perm: normalizePerm(q, p.perm[id])});
+  });
+  const usedSec = Math.max(0, Math.round((Date.now() - (p.startedAt || Date.now())) / 1000));
+  delProg("wrong", p.scope);
+  practiceRes = {scope: p.scope, chuong: p.chuong, qids: p.qids.slice(), total: p.qids.length, correct, wrongCount, skipped, usedSec, items, openIds: {}};
+  practice = null;
+  view = "practiceResult";
+  render();
+}
+function renderPracticeResult(){
+  const r = practiceRes;
+  const remainInScope = getWrong().filter(id => r.chuong === 0 || QMAP.get(id).chuong === r.chuong);
+  const wrongItems = r.items.filter(it => { const qq = QMAP.get(it.id); return qq && !isUngradable(qq) && it.chosen >= 0 && it.chosen !== qq.dapAnDung; });
+  const allOpen = wrongItems.length > 0 && wrongItems.every(it => r.openIds[it.id]);
+
+  mount(false, [
+    h("div", {class: "card"},
+      h("h2", {style: "margin-top:0"}, "Kết quả ôn câu sai · " + wrongScopeLabel(r.scope)),
+      h("div", {class: "res-stats", style: "margin:12px 0"},
+        h("div", {class: "stat"}, h("span", null, "Đúng"), h("b", {style: "color:var(--ok-text)"}, r.correct + "/" + r.total)),
+        h("div", {class: "stat"}, h("span", null, "Chưa đúng"), h("b", {style: "color:var(--bad-text)"}, String(r.wrongCount))),
+        h("div", {class: "stat"}, h("span", null, "Chưa làm"), h("b", null, String(r.skipped))),
+        h("div", {class: "stat"}, h("span", null, "Còn lại trong kho sai"), h("b", null, String(remainInScope.length))),
+        h("div", {class: "stat"}, h("span", null, "Thời gian"), h("b", null, fmtTime(r.usedSec)))),
+      remainInScope.length === 0
+        ? h("div", {class: "advice good"}, "Chúc mừng! Bạn đã giải quyết hết câu sai trong phạm vi " + wrongScopeLabel(r.scope) + ".")
+        : (r.skipped > 0 ? h("div", {class: "muted", style: "font-size:.86rem"}, "Các câu chưa làm vẫn được giữ lại trong kho câu sai.") : null)),
+
+    h("div", {class: "actions"},
+      h("button", {class: "btn primary", type: "button", onclick: () => restartPracticeSameSet(r.scope, r.qids)}, "Làm lại từ đầu (cùng bộ câu)"),
+      remainInScope.length > 0 ? h("button", {class: "btn", type: "button", onclick: () => startPracticeCore(r.scope)}, "Ôn lại các câu còn sai (" + remainInScope.length + ")") : null,
+      h("button", {class: "btn", type: "button", onclick: goHome}, "Về màn hình chính")),
+
+    h("div", {class: "sec-head"},
+      h("h3", {style: "margin:0"}, "Danh sách câu còn sai trong phiên (" + wrongItems.length + ")"),
+      wrongItems.length ? h("button", {class: "btn sm", onclick: () => {
+        wrongItems.forEach(it => { if(allOpen) delete r.openIds[it.id]; else r.openIds[it.id] = true; });
+        renderPracticeResult();
+      }}, allOpen ? "Thu gọn tất cả" : "Mở tất cả giải thích") : null),
+
+    wrongItems.length
+      ? h("div", {class: "list"}, wrongItems.map(it => {
+          const q = QMAP.get(it.id), isOpen = !!r.openIds[it.id];
+          return h("div", {class: "rev-item"},
+            h("button", {class: "rev-head", type: "button", onclick: () => { if(isOpen) delete r.openIds[it.id]; else r.openIds[it.id] = true; renderPracticeResult(); }},
+              h("span", {class: "qnum"}, "Câu " + it.num),
+              h("span", {class: "rev-title"}, q.cauHoi),
+              h("span", {class: "qid"}, "#" + q.id),
+              h("span", {class: "muted", style: "font-size:.82rem"}, isOpen ? "▲" : "▼")),
+            isOpen ? h("div", {class: "rev-body"}, questionCard(q, {num: it.num, total: r.total, perm: it.perm, selected: it.chosen, reveal: true, showVerdict: true, context: "Xem lại - Ôn câu sai"})) : null);
+        }))
+      : emptyState("Không có câu trả lời sai nào trong phiên này.")
+  ]);
+}
+
+/* ===================== ÔN TẬP THEO CHƯƠNG ===================== */
+function filterChapterQuestions(c, cfg){
+  const stats = getStats(), wrongSet = new Set(getWrong());
+  return ACTIVE_QUESTIONS.filter(q => {
+    if(q.chuong !== c) return false;
+    if(cfg.loai !== "all" && q.loai !== cfg.loai) return false;
+    const st = stats[q.id];
+    const unseen = !st || !st.a;
+    const curWrong = isCurrentlyWrong(q.id, stats, wrongSet);
+    if(cfg.src === "unseen" && !unseen) return false;
+    if(cfg.src === "wrongOnce" && !curWrong) return false;
+    if(cfg.src === "unseenOrWrong" && !(unseen || curWrong)) return false;
+    return true;
+  }).sort((a, b) => a.id - b.id);
+}
+function renderChSetup(){
+  const stats = getStats(), wrongSet = new Set(getWrong());
+  const allCh = ACTIVE_QUESTIONS.filter(q => q.chuong === chId);
+  const doneN = allCh.filter(q => stats[q.id] && stats[q.id].a > 0).length;
+  const wrongN = allCh.filter(q => isCurrentlyWrong(q.id, stats, wrongSet)).length;
+  const pool = filterChapterQuestions(chId, chCfg);
+  const pickN = chCfg.count === 0 ? pool.length : Math.min(chCfg.count, pool.length);
+  const seg = (val, cur, label, onPick) => h("button", {type: "button", class: "seg-btn" + (cur === val ? " on" : ""), onclick: onPick}, label);
+
+  const saved = getSavedProg("ch", chId);
+  const savedSt = saved ? countProgStats(saved) : null;
+  const resumeCard = (saved && savedSt && savedSt.total > 0) ? h("div", {class: "resume-card"},
+    h("h3", null, "Đang có phiên luyện tập làm dở · Chương " + chId),
+    h("div", {class: "resume-meta"},
+      h("div", null, "Đã làm " + savedSt.done + "/" + savedSt.total + " câu · Đúng " + savedSt.correct + " · Sai " + savedSt.wrong + " · Cập nhật: " + fmtDate(saved.updatedAt || saved.startedAt || Date.now())),
+      h("div", null, "Cấu hình: " + formatChCfgSummary(saved.cfg))),
+    h("div", {class: "actions", style: "margin-top:8px"},
+      h("button", {class: "btn primary", type: "button", onclick: () => resumeChSession(chId)}, "Tiếp tục"),
+      h("button", {class: "btn", type: "button", onclick: () => showConfirm(
+        "Làm lại từ đầu với cùng bộ " + savedSt.total + " câu của phiên này? Các đáp án đã chọn trong phiên sẽ bị xóa và xáo lại thứ tự câu và đáp án.",
+        () => restartChSession(chId, saved.qids, saved.cfg),
+        {title: "Làm lại từ đầu", okText: "Làm lại từ đầu"}
+      )}, "Làm lại từ đầu"),
+      h("button", {class: "btn danger", type: "button", onclick: () => showConfirm(
+        "Bỏ phiên luyện tập đang làm dở của Chương " + chId + "?",
+        () => { delProg("ch", chId); toast("Đã bỏ phiên làm dở"); render(); },
+        {title: "Bỏ phiên làm dở", okText: "Bỏ phiên", danger: true}
+      )}, "Bỏ phiên này và thiết lập mới"))) : null;
+
+  mount(false, [
+    h("div", {class: "actions", style: "margin-top:0"},
+      h("button", {class: "btn", onclick: goHome}, "← Trang chủ"),
+      h("h2", {style: "margin:0"}, "Ôn tập Chương " + chId)),
+    resumeCard,
+    h("div", {class: "card", style: "margin-top:12px"},
+      h("h3", null, "Chương " + chId + ". " + CHAPTER_NAMES[chId]),
+      h("div", {class: "ch-meta", style: "justify-content:flex-start;margin-bottom:8px"},
+        h("span", {class: "qchip"}, "Tổng: " + allCh.length),
+        h("span", {class: "qchip"}, "Đã làm: " + doneN),
+        h("span", {class: "qchip"}, "Chưa làm: " + (allCh.length - doneN)),
+        h("span", {class: "qchip"}, "Đang sai: " + wrongN)),
+
+      h("div", {class: "setup-row"}, h("span", {class: "setup-lab"}, "Số câu"),
+        h("div", {class: "seg-group"},
+          seg(10, chCfg.count, "10 câu", () => { chCfg.count = 10; render(); }),
+          seg(20, chCfg.count, "20 câu", () => { chCfg.count = 20; render(); }),
+          seg(30, chCfg.count, "30 câu", () => { chCfg.count = 30; render(); }),
+          seg(0, chCfg.count, "Tất cả", () => { chCfg.count = 0; render(); }))),
+
+      h("div", {class: "setup-row"}, h("span", {class: "setup-lab"}, "Loại câu"),
+        h("div", {class: "seg-group"},
+          seg("all", chCfg.loai, "Tất cả", () => { chCfg.loai = "all"; render(); }),
+          seg("LÝ THUYẾT", chCfg.loai, "Lý thuyết", () => { chCfg.loai = "LÝ THUYẾT"; render(); }),
+          seg("THỰC HÀNH & VẬN DỤNG", chCfg.loai, "Thực hành & vận dụng", () => { chCfg.loai = "THỰC HÀNH & VẬN DỤNG"; render(); }))),
+
+      h("div", {class: "setup-row"}, h("span", {class: "setup-lab"}, "Nguồn câu"),
+        h("div", {class: "seg-group"},
+          seg("all", chCfg.src, "Tất cả câu", () => { chCfg.src = "all"; render(); }),
+          seg("unseen", chCfg.src, "Chưa làm", () => { chCfg.src = "unseen"; render(); }),
+          seg("wrongOnce", chCfg.src, "Đang sai", () => { chCfg.src = "wrongOnce"; render(); }),
+          seg("unseenOrWrong", chCfg.src, "Chưa làm + đang sai", () => { chCfg.src = "unseenOrWrong"; render(); }))),
+
+      h("div", {class: "setup-row"}, h("span", {class: "setup-lab"}, "Thứ tự"),
+        h("div", {class: "seg-group"},
+          seg("rand", chCfg.order, "Ngẫu nhiên", () => { chCfg.order = "rand"; render(); }),
+          seg("asc", chCfg.order, "Theo id tăng dần", () => { chCfg.order = "asc"; render(); }))),
+
+      h("div", {class: "setup-row"}, h("span", {class: "setup-lab"}, "Chế độ"),
+        h("div", {class: "seg-group"},
+          seg("practice", chCfg.mode, "Luyện tập (hiện giải thích ngay)", () => { chCfg.mode = "practice"; render(); }),
+          seg("test", chCfg.mode, "Kiểm tra chương (1,2 phút/câu)", () => { chCfg.mode = "test"; render(); }))),
+
+      pool.length === 0
+        ? h("div", {class: "advice"}, "Không còn câu nào phù hợp với bộ lọc đã chọn. Hãy đổi lại loại câu hoặc nguồn câu để tiếp tục.")
+        : h("div", {class: "advice good"}, "Tìm thấy " + pool.length + " câu phù hợp · Sẽ làm " + pickN + " câu" + (chCfg.mode === "test" ? " · Thời gian: " + fmtTime(Math.round(pickN * 72)) : " · Không giới hạn thời gian")),
+
+      h("div", {class: "actions"},
+        h("button", {class: "btn primary", disabled: pool.length === 0, onclick: () => startChSession()}, "Bắt đầu"),
+        h("button", {class: "btn", onclick: goHome}, "Hủy")))
+  ]);
+}
+function startChSession(customIds, customCfg){
+  if(!customIds && chCfg.mode === "practice" && getSavedProg("ch", chId)){
+    showChoiceModal(
+      "Đang có phiên làm dở",
+      "Đang có phiên làm dở. Bắt đầu phiên mới sẽ xóa phiên cũ.",
+      [
+        {label: "Hủy"},
+        {label: "Bắt đầu phiên mới", cls: "danger", onClick: () => startChSessionCore(null, null)},
+        {label: "Tiếp tục phiên cũ", cls: "primary", primary: true, onClick: () => resumeChSession(chId)}
+      ]
+    );
+    return;
+  }
+  startChSessionCore(customIds, customCfg);
+}
+function startChSessionCore(customIds, customCfg){
+  clearInterval(timerHandle);
+  let ids, mode, cfg;
+  if(customIds){
+    ids = shuffle(customIds, Math.random);
+    mode = "practice";
+    cfg = customCfg || {customLabel: "Ôn lại câu sai của phiên trước"};
+  } else {
+    let pool = filterChapterQuestions(chId, chCfg);
+    if(!pool.length){ toast("Không có câu nào phù hợp bộ lọc"); return; }
+    if(chCfg.order === "rand") pool = shuffle(pool, Math.random);
+    if(chCfg.count > 0) pool = pool.slice(0, chCfg.count);
+    ids = pool.map(q => q.id);
+    mode = chCfg.mode;
+    cfg = {count: chCfg.count, loai: chCfg.loai, src: chCfg.src, order: chCfg.order};
+  }
+  const perm = {};
+  ids.forEach(id => { perm[id] = getOptPerm(QMAP.get(id)); });
+  const durationSec = mode === "test" ? Math.round(ids.length * 72) : 0;
+  chSess = {kind: "ch", scope: String(chId), chuong: chId, mode, cfg, qids: ids, perm, answers: {}, flags: {}, cur: 0, startedAt: Date.now(), updatedAt: Date.now(), durationSec};
+  if(mode === "practice") saveProg("ch", chId, chSess);
+  if(mode === "test" && chRemainingSec() <= 0){ finishChSession(true); return; }
+  view = "chSession"; renderChSession(false);
+  if(mode === "test"){ timerHandle = setInterval(tickCh, 1000); }
+}
+function restartChSession(c, qids, cfg){
+  clearInterval(timerHandle);
+  let ids = (Array.isArray(qids) ? qids : []).filter(id => QMAP.has(id) && (!LOAI_CAU_KHONG_CHAM_KHOI_DE || !isUngradable(QMAP.get(id))));
+  if(!ids.length){
+    delProg("ch", c);
+    toast("Không còn câu hợp lệ để làm lại");
+    render();
+    return;
+  }
+  ids = shuffle(ids, Math.random);
+  const perm = {};
+  ids.forEach(id => { perm[id] = getOptPerm(QMAP.get(id)); });
+  chId = Number(c);
+  chSess = {kind: "ch", scope: String(chId), chuong: chId, mode: "practice", cfg: cfg || null, qids: ids, perm, answers: {}, flags: {}, cur: 0, startedAt: Date.now(), updatedAt: Date.now(), durationSec: 0};
+  saveProg("ch", chId, chSess);
+  view = "chSession"; renderChSession(false);
+}
+function resumeChSession(c){
+  clearInterval(timerHandle);
+  const res = reconcileSavedSession("ch", c);
+  if(res.status === "invalid"){ render(); return; }
+  chId = Number(c);
+  chSess = res.sess;
+  if(res.status === "completed"){
+    finishChSession();
+    return;
+  }
+  view = "chSession"; renderChSession(false);
+}
+function chRemainingSec(){ return Math.ceil((chSess.startedAt + chSess.durationSec * 1000 - Date.now()) / 1000); }
+function tickCh(){
+  if(view !== "chSession" || !chSess || chSess.mode !== "test") return;
+  const r = chRemainingSec();
+  applyTimerClass(document.getElementById("chTimer"), r);
+  if(r <= 0){ clearInterval(timerHandle); toast("Hết giờ! Hệ thống tự nộp bài."); finishChSession(true); }
+}
+function makeChNavGrid(s, isPrac, onJump){
+  return h("div", {class: "nav-grid"}, s.qids.map((qid, i) => {
+    const ans = s.answers[qid], qq = QMAP.get(qid);
+    let cls = "nbtn";
+    if(ans !== undefined){
+      if(isPrac && !isUngradable(qq)) cls += (ans === qq.dapAnDung ? " ok" : " bad");
+      else cls += " done";
+    }
+    if(s.flags[qid]) cls += " flag";
+    if(i === s.cur) cls += " cur";
+    return h("button", {type: "button", class: cls, title: "Câu " + (i + 1), onclick: () => onJump(i)}, String(i + 1));
+  }));
+}
+function selectChAnswer(orig){
+  const s = chSess;
+  if(!s) return;
+  const isPrac = s.mode === "practice";
+  const id = s.qids[s.cur], q = QMAP.get(id);
+  if(!q || (isPrac && s.answers[id] !== undefined)) return;
+  s.answers[id] = orig;
+  if(isPrac && !isUngradable(q)){
+    const ok = orig === q.dapAnDung;
+    const {removedFromWrong} = recordAnswerResult(id, ok);
+    if(ok && removedFromWrong) toast("Đúng! Đã loại khỏi danh sách câu sai");
+  }
+  if(isPrac) saveProg("ch", s.chuong, s);
+  renderChSession(true);
+}
+function renderChSession(noScroll){
+  const s = chSess, total = s.qids.length, isPrac = s.mode === "practice";
+  const id = s.qids[s.cur], q = QMAP.get(id);
+  const chosen = s.answers[id];
+  const answeredCount = Object.keys(s.answers).length;
+  let okN = 0, badN = 0;
+  if(isPrac){
+    s.qids.forEach(qid => {
+      const qq = QMAP.get(qid);
+      if(s.answers[qid] !== undefined && !isUngradable(qq)){
+        if(s.answers[qid] === qq.dapAnDung) okN++; else badN++;
+      }
+    });
+  }
+  const locked = isPrac && chosen !== undefined;
+  const allDone = answeredCount >= total;
+  const saveChIfPrac = () => { if(isPrac) saveProg("ch", s.chuong, s); };
+  const ctxLabel = "Ôn chương " + s.chuong + " - " + (isPrac ? "Luyện tập" : "Kiểm tra chương");
+  const card = questionCard(q, {
+    num: s.cur + 1, total, perm: s.perm[id], selected: chosen, reveal: locked, showVerdict: locked, flagged: !!s.flags[id], anim: !noScroll, context: ctxLabel,
+    onSelect: locked ? null : selectChAnswer,
+    onFlag: () => { if(s.flags[id]) delete s.flags[id]; else s.flags[id] = true; saveChIfPrac(); renderChSession(true); }
+  });
+  const legend = () => isPrac
+    ? h("div", {class: "legend"}, h("span", null, h("i", {class: "ok"}), "Đúng"), h("span", null, h("i", {class: "bad"}), "Sai"), h("span", null, h("i"), "Chưa làm"), h("span", null, h("i", {class: "f"}), "Đánh dấu"))
+    : h("div", {class: "legend"}, h("span", null, h("i", {class: "d"}), "Đã làm"), h("span", null, h("i"), "Chưa làm"), h("span", null, h("i", {class: "f"}), "Đánh dấu"));
+
+  const onEndCh = (isPrac && allDone) ? () => finishChSession() : confirmFinishCh;
+  const nav = h("div", {class: "card nav-panel"},
+    h("b", null, "Bảng câu hỏi"),
+    h("div", {class: "muted", style: "font-size:.84rem"}, "Đã làm " + answeredCount + "/" + total + " · Đánh dấu " + Object.keys(s.flags).length),
+    makeChNavGrid(s, isPrac, i => { s.cur = i; saveChIfPrac(); renderChSession(false); }),
+    legend(),
+    h("div", {class: "actions"},
+      h("button", {class: "btn primary", style: "width:100%", onclick: onEndCh}, isPrac ? (allDone ? "Xem kết quả" : "Kết thúc sớm") : (answeredCount === total ? "Nộp bài" : "Kết thúc sớm / Nộp bài"))));
+
+  const headRight = isPrac
+    ? h("div", {class: "live-bar"},
+        h("span", {class: "live-ok"}, "✓ " + okN),
+        h("span", {class: "live-bad"}, "✗ " + badN),
+        h("span", {class: "muted"}, "Còn " + (total - answeredCount)))
+    : h("div", {class: "timer", id: "chTimer"}, "⏱ " + fmtTime(chRemainingSec()));
+
+  const sticky = h("div", {class: "exam-sticky"},
+    h("div", {class: "exam-sticky-in"},
+      isPrac ? h("button", {class: "btn sm", type: "button", onclick: () => confirmExitSavableSession("chSetup")}, "← Thoát") : null,
+      h("div", {class: "title"}, "Chương " + s.chuong + " · " + (isPrac ? "Luyện tập" : "Kiểm tra")),
+      headRight,
+      h("button", {class: "btn sm " + (isPrac ? (allDone ? "primary" : "danger") : "primary"), type: "button", onclick: onEndCh}, isPrac ? (allDone ? "Kết quả" : "Kết thúc") : "Nộp bài")),
+    h("div", {class: "progress-thin"}, h("div", {style: "width:" + pct(answeredCount, total) + "%"})));
+
+  const prev = h("button", {class: "btn", disabled: s.cur === 0, onclick: () => { s.cur--; saveChIfPrac(); renderChSession(false); }}, "← Câu trước");
+  const next = h("button", {class: "btn", disabled: s.cur === total - 1, onclick: () => { s.cur++; saveChIfPrac(); renderChSession(false); }}, "Câu sau →");
+  const endBtn = h("button", {class: "btn " + (isPrac && allDone ? "primary" : "danger"), onclick: onEndCh}, isPrac && allDone ? "Xem kết quả" : "Kết thúc sớm");
+  const mobBar = h("div", {class: "mob-bar"},
+    h("button", {class: "btn", disabled: s.cur === 0, onclick: () => { s.cur--; saveChIfPrac(); renderChSession(false); }}, "← Trước"),
+    h("button", {class: "btn", onclick: () => { if(s.flags[id]) delete s.flags[id]; else s.flags[id] = true; saveChIfPrac(); renderChSession(true); }}, s.flags[id] ? "🚩 Bỏ dấu" : "🏳️ Đánh dấu"),
+    h("button", {class: "btn primary", disabled: s.cur === total - 1, onclick: () => { s.cur++; saveChIfPrac(); renderChSession(false); }}, "Sau →"));
+  const mobFab = h("button", {class: "btn primary mob-fab", type: "button", onclick: () => openNavSheet(
+    "Bảng câu hỏi (" + answeredCount + "/" + total + ")",
+    "Đánh dấu: " + Object.keys(s.flags).length,
+    makeChNavGrid(s, isPrac, i => { closeModal(); s.cur = i; saveChIfPrac(); renderChSession(false); }),
+    legend()
+  )}, "▦ Câu " + (s.cur + 1) + "/" + total);
+
+  mount(true, [sticky, h("div", {class: "exam-grid"}, h("div", null, card, h("div", {class: "actions desk-actions"}, prev, next, h("span", {class: "sp"}), endBtn)), nav), mobFab, mobBar], noScroll);
+  if(!isPrac) applyTimerClass(document.getElementById("chTimer"), chRemainingSec());
+}
+function confirmFinishCh(){
+  const s = chSess, un = s.qids.length - Object.keys(s.answers).length;
+  let msg = s.mode === "practice" ? "Kết thúc phiên luyện tập?" : "Nộp bài kiểm tra chương?";
+  if(un > 0) msg += "\nCòn " + un + " câu chưa làm (sẽ không tính vào câu sai).";
+  showConfirm(msg, () => finishChSession(false), {title: s.mode === "practice" ? "Kết thúc luyện tập" : "Nộp bài", okText: s.mode === "practice" ? "Kết thúc" : "Nộp bài"});
+}
+function finishChSession(){
+  if(!chSess) return;
+  clearInterval(timerHandle);
+  const s = chSess, isTest = s.mode === "test";
+  let correct = 0, wrongCount = 0, skipped = 0;
+  const items = [], wrongIds = [], answeredBatch = [];
+  s.qids.forEach((id, i) => {
+    const q = QMAP.get(id), chosen = s.answers[id] === undefined ? -1 : s.answers[id];
+    if(isUngradable(q)){
+      // Không tính vào đúng/sai/thống kê
+    } else if(chosen < 0){
+      skipped++;
+    } else {
+      const ok = chosen === q.dapAnDung;
+      if(ok) correct++; else { wrongCount++; wrongIds.push(id); }
+      if(isTest) answeredBatch.push({id, ok});
+    }
+    items.push({num: i + 1, id, chosen, perm: normalizePerm(q, s.perm[id])});
+  });
+  if(isTest){
+    recordAnswersBatch(answeredBatch);
+  } else {
+    delProg("ch", s.chuong);
+  }
+  const rawSec = Math.round((Date.now() - s.startedAt) / 1000);
+  const usedSec = isTest ? Math.min(s.durationSec, rawSec) : rawSec;
+  chRes = {chuong: s.chuong, mode: s.mode, cfg: s.cfg || null, qids: s.qids.slice(), total: s.qids.length, correct, wrongCount, skipped, usedSec, items, wrongIds, openIds: {}};
+  chSess = null; view = "chResult"; render();
+}
+function renderChResult(){
+  const r = chRes, answered = r.correct + r.wrongCount;
+  const rateTotal = pct(r.correct, r.total), rateDone = pct(r.correct, answered);
+  const wrongItems = r.items.filter(it => { const qq = QMAP.get(it.id); return qq && !isUngradable(qq) && it.chosen >= 0 && it.chosen !== qq.dapAnDung; });
+  const allOpen = wrongItems.length > 0 && wrongItems.every(it => r.openIds[it.id]);
+
+  mount(false, [
+    h("div", {class: "card"},
+      h("h2", {style: "margin-top:0"}, "Kết quả · Chương " + r.chuong + " (" + (r.mode === "practice" ? "Luyện tập" : "Kiểm tra chương") + ")"),
+      h("div", {class: "muted", style: "margin-bottom:14px"}, CHAPTER_NAMES[r.chuong]),
+      h("div", {class: "res-stats"},
+        h("div", {class: "stat"}, h("span", null, "Tỷ lệ đúng"), h("b", {style: "color:var(--primary-text);font-size:1.6rem"}, rateTotal + "%")),
+        h("div", {class: "stat"}, h("span", null, "Đúng"), h("b", {style: "color:var(--ok-text)"}, r.correct + "/" + r.total)),
+        h("div", {class: "stat"}, h("span", null, "Sai"), h("b", {style: "color:var(--bad-text)"}, String(r.wrongCount))),
+        h("div", {class: "stat"}, h("span", null, "Chưa làm"), h("b", null, String(r.skipped))),
+        h("div", {class: "stat"}, h("span", null, "Thời gian"), h("b", null, fmtTime(r.usedSec)))),
+      r.skipped > 0 ? h("div", {class: "muted", style: "margin-top:10px;font-size:.86rem"}, "Tỷ lệ đúng trên số câu đã làm (" + answered + " câu): " + rateDone + "% · Câu chưa làm không tính vào câu sai.") : null),
+
+    h("div", {class: "actions"},
+      h("button", {class: "btn primary", disabled: r.wrongIds.length === 0, onclick: () => { chId = r.chuong; startChSession(r.wrongIds); }}, "Ôn lại câu sai của phiên này (" + r.wrongIds.length + ")"),
+      r.mode === "practice" && Array.isArray(r.qids) && r.qids.length > 0 ? h("button", {class: "btn", type: "button", onclick: () => restartChSession(r.chuong, r.qids, r.cfg)}, "Làm lại từ đầu (cùng bộ câu)") : null,
+      h("button", {class: "btn", onclick: () => { chId = r.chuong; view = "chSetup"; render(); }}, "Làm tiếp chương này"),
+      h("button", {class: "btn", onclick: goHome}, "Về màn hình chính")),
+
+    h("div", {class: "sec-head"},
+      h("h3", {style: "margin:0"}, "Danh sách câu sai (" + wrongItems.length + ")"),
+      wrongItems.length ? h("button", {class: "btn sm", onclick: () => {
+        wrongItems.forEach(it => { if(allOpen) delete r.openIds[it.id]; else r.openIds[it.id] = true; });
+        renderChResult();
+      }}, allOpen ? "Thu gọn tất cả" : "Mở tất cả giải thích") : null),
+
+    wrongItems.length
+      ? h("div", {class: "list"}, wrongItems.map(it => {
+          const q = QMAP.get(it.id), isOpen = !!r.openIds[it.id];
+          return h("div", {class: "rev-item"},
+            h("button", {class: "rev-head", type: "button", onclick: () => { if(isOpen) delete r.openIds[it.id]; else r.openIds[it.id] = true; renderChResult(); }},
+              h("span", {class: "qnum"}, "Câu " + it.num),
+              h("span", {class: "rev-title"}, q.cauHoi),
+              h("span", {class: "qid"}, "#" + q.id),
+              h("span", {class: "muted", style: "font-size:.82rem"}, isOpen ? "▲" : "▼")),
+            isOpen ? h("div", {class: "rev-body"}, questionCard(q, {num: it.num, total: r.total, perm: it.perm, selected: it.chosen, reveal: true, showVerdict: true, context: "Xem lại - Ôn chương " + r.chuong})) : null);
+        }))
+      : emptyState("Không có câu sai nào trong phiên này.")
+  ]);
+}
+
+/* ===================== QUẢN LÝ BÁO CÁO LỖI ===================== */
+function renderReportsView(){
+  const allReps = getReports().slice().sort((a, b) => a.id - b.id);
+  const issues = QUESTIONS.filter(isUngradable);
+  const ext = getReportExt();
+  const seg = (val, cur, label, onPick) => h("button", {type: "button", class: "seg-btn" + (cur === val ? " on" : ""), onclick: onPick}, label);
+
+  const header = h("div", {class: "actions", style: "margin-top:0"},
+    h("button", {class: "btn", onclick: goHome}, "← Trang chủ"),
+    h("h2", {style: "margin:0;flex:1"}, "Báo cáo lỗi & Câu cần xử lý"),
+    h("div", {class: "seg-group"},
+      seg("list", repTab, "Danh sách báo cáo (" + allReps.length + ")", () => { repTab = "list"; render(); }),
+      seg("issues", repTab, "Câu cần xử lý (" + issues.length + ")", () => { repTab = "issues"; render(); })));
+
+  if(repTab === "issues"){
+    const counts = {THIEU_DAP_AN_DUNG: 0, PHUONG_AN_RONG: 0, TRUNG_PHUONG_AN: 0, IT_PHUONG_AN: 0, QUA_ITPHUONGAN: 0, KHOA_THU_TU: 0};
+    QUESTIONS.forEach(q => {
+      (Array.isArray(q.canhBao) ? q.canhBao : []).forEach(c => {
+        const key = String(c).startsWith("IT_PHUONG_AN") ? "IT_PHUONG_AN" : c;
+        if(counts[key] !== undefined) counts[key]++;
+      });
+    });
+    const statLabels = [
+      ["THIEU_DAP_AN_DUNG", "Thiếu đáp án đúng"],
+      ["PHUONG_AN_RONG", "Phương án rỗng"],
+      ["TRUNG_PHUONG_AN", "Trùng phương án"],
+      ["IT_PHUONG_AN", "Ít hơn 4 phương án"],
+      ["QUA_ITPHUONGAN", "Ít hơn 2 phương án"],
+      ["KHOA_THU_TU", "Khóa thứ tự đáp án"]
+    ];
+    const statCard = h("div", {class: "card", style: "margin-top:14px"},
+      h("h3", null, "Thống kê mã cảnh báo toàn ngân hàng (" + QUESTIONS.length + " câu)"),
+      h("div", {class: "stat-grid"}, statLabels.map(([k, lbl]) => h("div", {class: "stat-box"}, h("b", null, String(counts[k])), h("span", null, lbl)))),
+      h("div", {class: "muted", style: "font-size:.84rem"}, LOAI_CAU_KHONG_CHAM_KHOI_DE
+        ? "Hiện đang bật LOAI_CAU_KHONG_CHAM_KHOI_DE = true: " + issues.length + " câu dưới đây được loại khỏi đề thi và các phần ôn tập."
+        : "Hiện đang tắt LOAI_CAU_KHONG_CHAM_KHOI_DE = false: các câu dưới đây vẫn có thể xuất hiện trong đề nhưng không tính điểm."));
+
+    const issueList = issues.length
+      ? h("div", {class: "list", style: "margin-top:12px"}, issues.map(q => {
+          const isOpen = !!issueOpen[q.id];
+          const reasons = getCanhBaoLabels(q);
+          if(q.nghiLoi && String(q.nghiLoi).trim()) reasons.push(q.nghiLoi);
+          if(!reasons.length) reasons.push("Chưa có đáp án đúng hợp lệ");
+          const isRep = !!getReportById(q.id);
+          return h("div", {class: "rev-item"},
+            h("div", {class: "rev-head", style: "cursor:default;align-items:center"},
+              h("span", {class: "qnum"}, "#" + q.id),
+              h("span", {class: "qchip"}, "Chương " + q.chuong),
+              h("span", {class: "rev-title"}, reasons.join(" · ")),
+              h("button", {class: "btn sm", type: "button", onclick: () => { if(isOpen) delete issueOpen[q.id]; else issueOpen[q.id] = true; render(); }}, isOpen ? "Ẩn câu" : "Xem câu"),
+              h("button", {class: "qrep-btn" + (isRep ? " reported" : ""), type: "button", onclick: () => openReportModal(q, {context: "Bảng câu cần xử lý"})}, isRep ? "⚑ Đã báo lỗi" : "⚑ Báo lỗi")),
+            isOpen ? h("div", {class: "rev-body"}, questionCard(q, {reveal: true, context: "Bảng câu cần xử lý"})) : null);
+        }))
+      : h("div", {style: "margin-top:12px"}, emptyState("Không có câu nào bị loại khỏi đề."));
+
+    mount(false, [header, statCard, h("div", {class: "sec-head"}, h("h3", {style: "margin:0"}, "Danh sách câu bị loại khỏi đề (" + issues.length + ")")), issueList]);
+    return;
+  }
+
+  /* Tab Danh sách báo cáo */
+  let syncStatusText = "Chưa liên kết file tự lưu";
+  if(filePerm === "unsupported") syncStatusText = "Trình duyệt này không hỗ trợ tự lưu file, hãy dùng Tải file báo cáo";
+  else if(fileHandle && filePerm === "granted") syncStatusText = "Đang tự lưu vào: " + fileHandle.name;
+  else if(fileHandle && filePerm === "prompt") syncStatusText = "Cần cấp quyền ghi lại cho: " + fileHandle.name;
+
+  const fsBtns = [];
+  if(filePerm === "unsupported"){
+    fsBtns.push(h("button", {class: "btn sm", type: "button", disabled: true}, "Liên kết file tự lưu"));
+  } else if(fileHandle && filePerm === "granted"){
+    fsBtns.push(
+      h("button", {class: "btn sm", type: "button", onclick: linkReportFile}, "Đổi file tự lưu"),
+      h("button", {class: "btn sm danger", type: "button", onclick: unlinkReportFile}, "Ngắt liên kết"));
+  } else if(fileHandle && filePerm === "prompt"){
+    fsBtns.push(
+      h("button", {class: "btn sm primary", type: "button", onclick: regrantFilePermission}, "Cấp quyền ghi lại"),
+      h("button", {class: "btn sm danger", type: "button", onclick: unlinkReportFile}, "Ngắt liên kết"));
+  } else {
+    fsBtns.push(h("button", {class: "btn sm", type: "button", onclick: linkReportFile}, "Liên kết file tự lưu"));
+  }
+
+  const exportCard = h("div", {class: "card", style: "margin-top:14px"},
+    h("div", {style: "display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px"},
+      h("div", null,
+        h("b", null, "Lưu & xuất báo cáo"),
+        h("div", {class: "muted", style: "font-size:.84rem"}, syncStatusText)),
+      h("div", {class: "seg-group"},
+        seg("md", ext, ".md", () => { setReportExt("md"); render(); }),
+        seg("txt", ext, ".txt", () => { setReportExt("txt"); render(); }))),
+    h("div", {class: "rep-toolbar"},
+      h("button", {class: "btn sm primary", type: "button", disabled: allReps.length === 0, onclick: downloadReportsFile}, "⬇ Tải file báo cáo (." + ext + ")"),
+      h("button", {class: "btn sm", type: "button", disabled: allReps.length === 0, onclick: copyReportsMarkdown}, "📋 Sao chép toàn bộ (Markdown)"),
+      ...fsBtns));
+
+  const qInput = h("input", {class: "rep-input", id: "rep-search", type: "search", placeholder: "Tìm theo id (VD: 237)...", value: repFilter.q});
+  qInput.addEventListener("input", () => {
+    const pos = qInput.selectionStart;
+    repFilter.q = qInput.value;
+    render();
+    const el = document.getElementById("rep-search");
+    if(el){ el.focus(); try { el.setSelectionRange(pos, pos); } catch(e){} }
+  });
+  const chSel = h("select", {class: "rep-input"},
+    h("option", {value: "0"}, "Tất cả chương"),
+    [1, 2, 3, 4, 5, 6].map(c => h("option", {value: String(c)}, "Chương " + c)));
+  chSel.value = String(repFilter.chuong);
+  chSel.addEventListener("change", () => { repFilter.chuong = Number(chSel.value); render(); });
+
+  const stSel = h("select", {class: "rep-input"},
+    h("option", {value: "all"}, "Tất cả trạng thái"),
+    h("option", {value: "Chưa xử lý"}, "Chưa xử lý"),
+    h("option", {value: "Đã xử lý"}, "Đã xử lý"));
+  stSel.value = repFilter.status;
+  stSel.addEventListener("change", () => { repFilter.status = stSel.value; render(); });
+
+  const tySel = h("select", {class: "rep-input"},
+    h("option", {value: "all"}, "Tất cả loại lỗi"),
+    REPORT_TYPES.map(t => h("option", {value: t.code}, t.label)));
+  tySel.value = repFilter.type;
+  tySel.addEventListener("change", () => { repFilter.type = tySel.value; render(); });
+
+  const filtered = allReps.filter(r => {
+    if(repFilter.chuong && r.chuong !== repFilter.chuong) return false;
+    if(repFilter.status !== "all" && (r.status || "Chưa xử lý") !== repFilter.status) return false;
+    if(repFilter.type !== "all" && !r.types.includes(repFilter.type)) return false;
+    const kw = repFilter.q.trim().replace(/^#/, "");
+    if(kw && !String(r.id).includes(kw)) return false;
+    return true;
+  });
+
+  const listEl = filtered.length
+    ? h("div", {class: "list", style: "margin-top:12px"}, filtered.map(r => {
+        const isOpen = !!repOpen[r.id];
+        const isDone = r.status === "Đã xử lý";
+        const snap = r.snapshot || {};
+        const shortNote = (r.note || r.proposal || "").trim();
+        const detailEl = isOpen ? h("div", {class: "rep-detail"},
+          h("div", null, h("b", null, "Nơi báo: "), r.context || "(không rõ)"),
+          r.userChosen ? h("div", null, h("b", null, "Đáp án đã chọn lúc báo: "), r.userChosen.letter + ". " + (r.userChosen.text || "(rỗng)")) : null,
+          h("div", null, h("b", null, "Phương án đề xuất đúng: "), r.suggestedAnswer ? (r.suggestedAnswer.type === "none" ? "Không có phương án nào đúng" : r.suggestedAnswer.letter + ". " + (r.suggestedAnswer.text || "(rỗng)")) : "(không nêu)"),
+          r.duplicateId ? h("div", null, h("b", null, "Trùng với câu: "), "#" + String(r.duplicateId).replace(/^#/, "")) : null,
+          r.proposal && r.proposal.trim() ? h("div", {style: "margin-top:6px"}, h("b", null, "Đề xuất sửa:\n"), r.proposal) : null,
+          r.note && r.note.trim() ? h("div", {style: "margin-top:6px"}, h("b", null, "Ghi chú:\n"), r.note) : null,
+          h("div", {class: "rep-quote"},
+            h("div", null, h("b", null, "Câu hỏi: "), snap.cauHoi || ""),
+            (Array.isArray(snap.dapAn) ? snap.dapAn : []).map((opt, idx) => h("div", null, String.fromCharCode(65 + idx) + ". " + (String(opt ?? "").trim() === "" ? "(phương án bị mất nội dung)" : opt))),
+            h("div", {style: "margin-top:4px"}, h("b", null, "Đáp án dữ liệu: "), snap.dapAnDungLetter || "không có"),
+            h("div", null, h("b", null, "Giải thích: "), renderRichText(snap.giaiThich || "(chưa có)")),
+            snap.ghiChu ? h("div", null, h("b", null, "Ghi chú sẵn có: "), renderRichText(snap.ghiChu)) : null,
+            (snap.nghiLoi || (Array.isArray(snap.canhBao) && snap.canhBao.length)) ? h("div", null, h("b", null, "Cảnh báo dữ liệu: "), [snap.nghiLoi, (snap.canhBao || []).map(formatCanhBaoText).join("; ")].filter(Boolean).join(" | ")) : null))
+          : null;
+
+        return h("div", {class: "card"},
+          h("div", {style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap"},
+            h("button", {class: "qnum", type: "button", style: "border:0", title: "Sao chép id", onclick: () => copyText(String(r.id))}, "#" + r.id),
+            h("span", {class: "qchip"}, "Chương " + r.chuong),
+            h("span", {class: "score-chip " + (isDone ? "ok" : "mid")}, isDone ? "✓ Đã xử lý" : "○ Chưa xử lý"),
+            h("span", {class: "muted", style: "font-size:.8rem;margin-left:auto"}, (r.reportedAtText || "") + (r.updatedAtText ? " · sửa " + r.updatedAtText : ""))),
+          h("div", {class: "rep-chips"}, r.types.map(c => h("span", {class: "rep-chip"}, REPORT_TYPE_MAP.get(c) || c))),
+          shortNote ? h("div", {class: "muted", style: "font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"}, shortNote) : null,
+          h("div", {class: "actions", style: "margin-top:10px"},
+            h("button", {class: "btn sm", type: "button", onclick: () => { if(isOpen) delete repOpen[r.id]; else repOpen[r.id] = true; render(); }}, isOpen ? "Ẩn chi tiết" : "Xem chi tiết"),
+            h("button", {class: "btn sm", type: "button", onclick: () => { const q = QMAP.get(r.id); if(q) openReportModal(q, {context: r.context}); else toast("Không tìm thấy câu trong ngân hàng"); }}, "Sửa"),
+            h("button", {class: "btn sm", type: "button", onclick: async () => {
+              const list = getReports();
+              const item = list.find(x => x.id === r.id);
+              if(item){ item.status = isDone ? "Chưa xử lý" : "Đã xử lý"; saveReports(list); }
+              const synced = await syncReportsToFile();
+              toast(synced ? "Đã đổi trạng thái · đã ghi vào file" : "Đã đổi trạng thái");
+              render();
+            }}, isDone ? "Đánh dấu Chưa xử lý" : "Đánh dấu Đã xử lý"),
+            h("button", {class: "btn sm danger", type: "button", onclick: () => showConfirm("Xóa báo cáo của câu #" + r.id + "?", async () => {
+              saveReports(getReports().filter(x => x.id !== r.id));
+              const synced = await syncReportsToFile();
+              toast(synced ? "Đã xóa báo cáo · đã ghi vào file" : "Đã xóa báo cáo");
+              render();
+            }, {title: "Xóa báo cáo", okText: "Xóa", danger: true})}, "Xóa")),
+          detailEl);
+      }))
+    : h("div", {style: "margin-top:12px"}, emptyState(allReps.length === 0 ? "Chưa có báo cáo lỗi nào. Khi gặp câu hỏi nghi sai trong lúc làm bài hoặc xem lại, bấm nút \"Báo lỗi\" để ghi nhận." : "Không có báo cáo nào khớp bộ lọc."));
+
+  const dangerZone = h("div", {class: "danger-zone"},
+    h("div", null, h("b", {style: "color:var(--bad-text)"}, "Vùng nguy hiểm"), h("div", {class: "muted", style: "font-size:.84rem"}, "Xóa sạch toàn bộ " + allReps.length + " báo cáo lỗi đã lưu (không ảnh hưởng lịch sử thi).")),
+    h("button", {class: "btn sm danger", type: "button", disabled: allReps.length === 0, onclick: () => {
+      showConfirm("Bước 1/2: Bạn có chắc muốn xóa toàn bộ " + allReps.length + " báo cáo lỗi?", () => {
+        showConfirm("Bước 2/2 (Xác nhận lần cuối): Toàn bộ báo cáo sẽ bị xóa vĩnh viễn. Tiếp tục?", async () => {
+          saveReports([]);
+          const synced = await syncReportsToFile();
+          toast(synced ? "Đã xóa tất cả báo cáo · đã cập nhật file" : "Đã xóa tất cả báo cáo");
+          render();
+        }, {title: "Xác nhận lần 2", okText: "Xóa vĩnh viễn", danger: true});
+      }, {title: "Xóa tất cả báo cáo", okText: "Tiếp tục", danger: true});
+    }}, "Xóa tất cả báo cáo"));
+
+  mount(false, [
+    header,
+    exportCard,
+    allReps.length ? h("div", {class: "rep-filters"}, qInput, chSel, stSel, tySel) : null,
+    listEl,
+    dangerZone
+  ]);
+}
+
+/* ===================== LỊCH SỬ ===================== */
+function renderHistory(){
+  const hist = getHistory();
+  mount(false, [
+    h("div", {class: "actions", style: "margin-top:0"},
+      h("button", {class: "btn", onclick: goHome}, "← Trang chủ"),
+      h("h2", {style: "margin:0;flex:1"}, "Lịch sử thi"),
+      h("button", {class: "btn sm danger", disabled: !hist.length, onclick: () => showConfirm("Xóa toàn bộ lịch sử các lần thi đã lưu?", () => { store.del(KEY.history); render(); }, {title: "Xóa lịch sử thi", okText: "Xóa", danger: true})}, "Xóa lịch sử thi"),
+      h("button", {class: "btn sm danger", disabled: !getWrong().length, onclick: () => showConfirm("Xóa toàn bộ danh sách câu sai hiện có?", () => { store.del(KEY.wrong); render(); }, {title: "Xóa danh sách câu sai", okText: "Xóa", danger: true})}, "Xóa danh sách câu sai")),
+    hist.length ? h("div", {class: "list", style: "margin-top:14px"}, hist.map(r => h("div", {class: "card hist"},
+      h("div", {class: "grow"},
+        h("div", {style: "display:flex;align-items:center;gap:8px;flex-wrap:wrap"},
+          h("b", null, r.name),
+          h("span", {class: "score-chip " + (r.score >= 8 ? "ok" : (r.score >= 5 ? "mid" : "low"))}, r.score + " điểm")),
+        h("div", {class: "muted", style: "font-size:.84rem;margin-top:4px"}, fmtDate(r.time) + " · " + r.correct + "/" + r.total + " đúng · " + fmtTime(r.usedSec))),
+      h("button", {class: "btn sm", onclick: () => { lastRecord = r; reviewFilter = "all"; reviewChapter = 0; reviewOpen = {}; reviewBack = "history"; view = "result"; render(); }}, "Kết quả"),
+      h("button", {class: "btn sm primary", onclick: () => { lastRecord = r; reviewFilter = "all"; reviewChapter = 0; reviewOpen = {}; reviewBack = "history"; view = "review"; render(); }}, "Xem lại"))))
+    : h("div", {style: "margin-top:14px"}, emptyState("Chưa có lượt thi nào. Hãy chọn một đề thi thử để bắt đầu!"))
+  ]);
+}
+
+/* ===================== ĐIỀU HƯỚNG ===================== */
+function render(){
+  if(view !== "exam" && view !== "chSession") clearInterval(timerHandle);
+  if(view === "exam" && attempt){ renderExam(false); return; }
+  if(view === "chSession" && chSess){ renderChSession(false); return; }
+  if(view === "chSetup") renderChSetup();
+  else if(view === "chResult" && chRes) renderChResult();
+  else if(view === "result" && lastRecord) renderResult();
+  else if(view === "review" && lastRecord) renderReview();
+  else if(view === "wrongSetup") renderWrongSetup();
+  else if(view === "practice" && practice) renderPractice(false);
+  else if(view === "practiceResult" && practiceRes) renderPracticeResult();
+  else if(view === "reports") renderReportsView();
+  else if(view === "history") renderHistory();
+  else { view = "home"; renderHome(); }
+}
+function keyToOptionPos(k, n){
+  const li = "abcdefghij".slice(0, n).indexOf(k);
+  if(li >= 0) return li;
+  const di = "123456789".slice(0, n).indexOf(k);
+  return di >= 0 ? di : -1;
+}
+document.addEventListener("keydown", ev => {
+  if(ev.key === "Escape"){ closeModal(); return; }
+  if($modal.childElementCount > 0) return;
+  if(ev.target && /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) return;
+  if(ev.ctrlKey || ev.metaKey || ev.altKey) return;
+  const k = ev.key.toLowerCase();
+  if(view === "exam" && attempt){
+    const id = attempt.qids[attempt.cur], q = QMAP.get(id), perm = normalizePerm(q, attempt.perm[id]);
+    const pos = keyToOptionPos(k, perm.length);
+    if(pos >= 0){ attempt.answers[id] = perm[pos]; saveAttempt(); renderExam(true); }
+    else if(ev.key === "ArrowRight" && attempt.cur < attempt.qids.length - 1){ attempt.cur++; saveAttempt(); renderExam(false); }
+    else if(ev.key === "ArrowLeft" && attempt.cur > 0){ attempt.cur--; saveAttempt(); renderExam(false); }
+    else if(k === "f"){ if(attempt.flags[id]) delete attempt.flags[id]; else attempt.flags[id] = true; saveAttempt(); renderExam(true); }
+  } else if(view === "chSession" && chSess){
+    const id = chSess.qids[chSess.cur], q = QMAP.get(id), perm = normalizePerm(q, chSess.perm[id]);
+    const isPrac = chSess.mode === "practice";
+    const locked = isPrac && chSess.answers[id] !== undefined;
+    const pos = keyToOptionPos(k, perm.length);
+    if(pos >= 0 && !locked){
+      selectChAnswer(perm[pos]);
+    } else if(ev.key === "ArrowRight" && chSess.cur < chSess.qids.length - 1){ chSess.cur++; if(isPrac) saveProg("ch", chSess.chuong, chSess); renderChSession(false); }
+    else if(ev.key === "ArrowLeft" && chSess.cur > 0){ chSess.cur--; if(isPrac) saveProg("ch", chSess.chuong, chSess); renderChSession(false); }
+    else if(k === "f"){ if(chSess.flags[id]) delete chSess.flags[id]; else chSess.flags[id] = true; if(isPrac) saveProg("ch", chSess.chuong, chSess); renderChSession(true); }
+  } else if(view === "practice" && practice){
+    const p = practice, id = p.qids[p.cur], q = QMAP.get(id), perm = normalizePerm(q, p.perm[id]);
+    const locked = p.answers[id] !== undefined;
+    const pos = keyToOptionPos(k, perm.length);
+    if(pos >= 0 && !locked){
+      selectPracticeAnswer(perm[pos]);
+    } else if(ev.key === "ArrowRight" && p.cur < p.qids.length - 1){ p.cur++; saveProg("wrong", p.scope, p); renderPractice(false); }
+    else if(ev.key === "ArrowLeft" && p.cur > 0){ p.cur--; saveProg("wrong", p.scope, p); renderPractice(false); }
+    else if(k === "f"){ if(p.flags[id]) delete p.flags[id]; else p.flags[id] = true; saveProg("wrong", p.scope, p); renderPractice(true); }
+  }
+});
+
+initTheme();
+syncWrongWithStats();
+initLinkedFile();
+if(/[?&]selftest/.test(location.search)){
+  const r = runSelfTest();
+  document.body.innerHTML = "<pre id='selftest' data-ok='" + r.ok + "' style='white-space:pre-wrap;padding:12px;font:13px/1.5 monospace'></pre>";
+  document.getElementById("selftest").textContent = (r.ok ? "SELFTEST: ALL PASS\n" : "SELFTEST: FAILED\n") + r.text;
+} else render();
+</script>
+</body>
+</html>
